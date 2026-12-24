@@ -1,2 +1,3 @@
-# bbyyai-site
-BBYY AI — AegisMorph Polymorphic Algebraic Enclaves &amp; Autonomous AI Red-Team Security
+# BBYY AI — AegisMorph Security
+
+Official technical whitepaper & benchmark portal: https://bbyyai.com
