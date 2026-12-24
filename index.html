@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisMorph (BBYY AI) — Polymorphic Algebraic Enclaves &amp; Autonomous AI Red-Team Security</title>
+  <meta name="description" content="Sub-millisecond masked nonlinear execution enclaves and autonomous AI red-team verification protecting proprietary software logic against LLM-assisted reverse engineering." />
+  <style>
+    :root {
+      --bg: #07090e;
+      --panel: #0f1420;
+      --panel-alt: #141b2d;
+      --border: #1f2a44;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% -10%, #13203b 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      background: rgba(7, 9, 14, 0.85);
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px var(--accent);
+    }
+    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+    .hero { padding: 84px 0 56px; text-align: center; }
+    .pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(56, 189, 248, 0.08);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-family: var(--mono);
+      margin-bottom: 22px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      max-width: 880px;
+      margin: 0 auto 22px;
+    }
+    .grad {
+      background: linear-gradient(90deg, #38bdf8, #a5b4fc, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 760px;
+      margin: 0 auto 34px;
+    }
+    .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      border: none;
+    }
+    .btn-ghost { background: var(--panel); color: var(--text); }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      margin: 36px 0 64px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ok);
+      margin-bottom: 6px;
+    }
+    .metric-label { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+    .metric-desc { color: var(--muted); font-size: 0.85rem; }
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: 1.75rem; margin-bottom: 12px; letter-spacing: -0.02em; }
+    .sec-lead { color: var(--muted); max-width: 760px; margin-bottom: 28px; }
+    .cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #f8fafc; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    pre.arch {
+      background: #06080d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-top: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { background: var(--panel-alt); color: #f1f5f9; font-weight: 600; }
+    td.num { font-family: var(--mono); color: var(--ok); font-weight: 600; }
+    .wp-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      margin-top: 18px;
+    }
+    .formula {
+      font-family: var(--mono);
+      background: #06080d;
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      margin: 14px 0;
+      font-size: 0.86rem;
+      color: #bae6fd;
+      overflow-x: auto;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 56px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><span class="badge-dot"></span> AegisMorph <span style="font-weight:400;color:var(--muted);font-size:0.88rem;">by BBYY AI</span></div>
+      <nav class="nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#whitepaper">Whitepaper</a>
+        <a href="#cloud">AI Red-Team Cloud</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <span class="pill"> Technical Preprint v1.0 &bull; Native Rust + Python Enclave SDK </span>
+      <h1>Defending Proprietary Software Logic Against <span class="grad">Autonomous AI Decompilation</span></h1>
+      <p class="sub">
+        Frontier coding LLMs dismantle conventional license wrappers and linear kernels in seconds.
+        AegisMorph compiles critical algorithms into hardware-bound, multi-stage nonlinear operator graphs
+        evaluated in-place under sub-millisecond masked Mixed Boolean-Arithmetic.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#whitepaper">Read Technical Whitepaper</a>
+        <a class="btn btn-ghost" href="#benchmarks">View Ablation Benchmarks</a>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="card">
+        <div class="metric-val">0.964 ms</div>
+        <div class="metric-label">Hot-Path Enclave Latency</div>
+        <div class="metric-desc">62.5&times; faster than uncached share evaluation; sustains 9,859 ops/s across 20 threads with zero disk I/O.</div>
+      </div>
+      <div class="card">
+        <div class="metric-val">59.27%</div>
+        <div class="metric-label">Surrogate Cloning Residual Error</div>
+        <div class="metric-desc">Defeats 5,000-query full degree-2 quadratic polynomial black-box extraction (vs. 0.0046% on affine baselines).</div>
+      </div>
+      <div class="card">
+        <div class="metric-val">100% (9.53&sigma;)</div>
+        <div class="metric-label">Forensic Traitor Attribution</div>
+        <div class="metric-desc">Continuous weight-space watermarking identifies leaked credentials across 50 licenses under &plusmn;200,000 noise.</div>
+      </div>
+      <div class="card">
+        <div class="metric-val">0 Bytes</div>
+        <div class="metric-label">Plaintext RAM &amp; Beacon Exposure</div>
+        <div class="metric-desc">Pre-load TOCTOU-locked PE invariant pinning, VirtualLock page pinning, and division-free (.text div/idiv = 0) sponge core.</div>
+      </div>
+    </div>
+
+    <section id="architecture">
+      <h2>Split-Trust Architecture</h2>
+      <p class="sec-lead">
+        AegisMorph eliminates boolean <code>if-valid-then-run</code> gates. Shipped binaries contain an incomplete
+        finite projective incidence share set; hardware-locked post-quantum envelopes supply the missing geometric locus
+        without ever reconstructing plaintext weights in host RAM.
+      </p>
+      <div class="cols-2">
+        <div class="card">
+          <h3>1. Template-Resistant Parameterized Primitives</h3>
+          <p>Replaces fixed public S-boxes and magic constants with per-product Krylov-screened power-map partial-SPN sponges over prime fields &Fopf;<sub>P</sub> (gcd(&alpha;, P&minus;1)=1) and sparse prime-power quotient-ring KDF jumps.</p>
+        </div>
+        <div class="card">
+          <h3>2. Hybrid Post-Quantum &amp; TPM 2.0 Envelopes</h3>
+          <p>Combines quadratic-nonresidue twisted modular root trapdoors with Module-LWE lattice signatures, welded to non-exportable machine-scoped TPM 2.0 ECDH keys and kernel dual-anchor monotonic time ratchets.</p>
+        </div>
+        <div class="card">
+          <h3>3. Multi-Stage Nonlinear MBA DAG</h3>
+          <p>Evaluates quadratic input cross-terms, asymmetric threshold kinks, data-dependent LUT jumps, and Walsh-Hadamard sign modulations directly over zero-sum re-randomized multi-share wide-word polymorphic MBA.</p>
+        </div>
+        <div class="card">
+          <h3>4. Pre-Load Anti-Trojan Pinning &amp; EDR Safety</h3>
+          <p>Read-locked Authenticode-invariant PE digest verification blocks Trojan DLLs prior to <code>DllMain</code>, while dual-track <code>MEM_IMAGE</code> vs. <code>MEM_PRIVATE</code> checks guarantee zero false positives on enterprise EDR/AV.</p>
+        </div>
+      </div>
+      <pre class="arch">[Developer Air-Gapped Studio]
+  Quotient-Ring Jump KDF --&gt; Magicless AAD Vault --&gt; Per-Product Krylov SPN + Twisted-Root / Module-LWE Keys
+       |--&gt; Isolated Sandbox Native Build (/GUARD:CF, /CETCOMPAT, Zero-Beacon, Authenticode-Invariant Hash)
+       |--&gt; Whitened Share Asset Packer (3-Stage Nonlinear DAG + Optional Weight-Space Watermark)
+       +--&gt; Encrypted Customer Ledger, Embedded Revocation Filter &amp; Zero-Touch Re-Issuance
+
+[Untrusted Client Host (100% Offline Runtime)]
+  FILE_SHARE_READ Pre-Load PE Pinning --&gt; Machine-Key TPM 2.0 ECDH --&gt; ECDSA P-256 Enclave Challenge-Response
+       --&gt; Physical Page Pinning + Ref-Counted Handle Table --&gt; Branchless Projective Mux --&gt; 0.964 ms d-Share MBA Evaluation</pre>
+    </section>
+
+    <section id="benchmarks">
+      <h2>Empirical Ablation Benchmarks</h2>
+      <p class="sec-lead">
+        Measured on a modern desktop x64 workstation (multi-core CPU, DDR5 RAM, hardware TPM 2.0) across static exposure scanners,
+        multi-process concurrency bursts, and adaptive black-box regression attacks.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Evaluation Dimension</th>
+            <th>1st-Order / Early Prototype</th>
+            <th>AegisMorph Hardened Release</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Black-Box OLS Surrogate Cloning Error (N = 64 queries)</td>
+            <td>0.00463% (R&sup2; = 1.00, cloned)</td>
+            <td class="num">75.266% (R&sup2; = -0.2508, 16,256&times; higher error)</td>
+          </tr>
+          <tr>
+            <td>High-Order Degree-2 Polynomial Regression Error (N = 5,000 queries)</td>
+            <td>&lt; 0.001%</td>
+            <td class="num">59.270% (Surrogate unusable)</td>
+          </tr>
+          <tr>
+            <td>Hot-Path Single Evaluation Latency / 20-Thread Throughput</td>
+            <td>60.277 ms / 156.0 ops/s</td>
+            <td class="num">0.964 ms / 9,858.85 ops/s (63.2&times; throughput)</td>
+          </tr>
+          <tr>
+            <td>Multi-Process + Multi-Thread + AV Read-Lock Cold-Start Burst</td>
+            <td>Share &amp; spinlock contention</td>
+            <td class="num">336 / 336 Passed (100%, 0 lock conflicts)</td>
+          </tr>
+          <tr>
+            <td>Unsigned Trojan DLL Substitution &amp; Process RAM Token Scan</td>
+            <td>Heap &amp; DllMain exposure</td>
+            <td class="num">0 DllMain instructions run &bull; 0 RAM/Clipboard hits</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="whitepaper">
+      <h2>Technical Whitepaper Abstract &amp; Mathematical Core</h2>
+      <div class="wp-box">
+        <h3>Parameterized Algebraic Constructions (Kerckhoffs-Separated Public Specification)</h3>
+        <p style="color: var(--muted); margin-top: 8px;">
+          To prevent foundation-model corpus memorization, AegisMorph publishes only the generalized mathematical family while synthesizing per-product algebraic parameters inside air-gapped developer vaults:
+        </p>
+        <div class="formula">
+          [1] Quotient-Ring Jump KDF:  D(a, d) = floor( b * (a * b^(d-1) mod r^m) / r^m ),   L = ord_{r^m}(b)
+        </div>
+        <div class="formula">
+          [2] Krylov-Screened SPN:     S(x) = x^alpha mod P,  gcd(alpha, P-1) = 1,  rank_Fp([e_0^T; ...; e_0^T (M^tau)^(w-1)]) = w
+        </div>
+        <div class="formula">
+          [3] Hybrid Offline Trapdoor: e * gamma^b * (s*)^2 == H (mod N)   ||   Module-LWE: c = H(A*z_1 + z_2 - c*t mod q, mu)
+        </div>
+        <div class="formula">
+          [4] d-Share Polymorphic MBA: theta_j = sum_{s=0}^{d-1} t_{s,j},   u + v = 2(u | v) - (u ^ v) = (u &amp; ~v) + 2v - (~u &amp; v)
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 12px;">
+          <strong>Honest Physical Boundary Disclosure:</strong> In accordance with Barak et al. (CRYPTO 2001), pure-offline client execution does not claim information-theoretic immunity against custom Ring-0 hardware hypervisors built by the physical machine owner; optional hybrid cloud-share offloading is supported for ultra-sensitive deployments.
+        </p>
+      </div>
+    </section>
+
+    <section id="cloud">
+      <h2>Autonomous AI Red-Team &amp; Polymorphic Build Cloud</h2>
+      <p class="sec-lead">
+        While end-user enclaves run 100% offline with zero network latency, our developer SaaS pipeline leverages
+        frontier LLM code-reasoning APIs to continuously attack, harden, and certify every software release before shipment:
+      </p>
+      <div class="cols-2">
+        <div class="card">
+          <h3>Multi-Agent Decompilation Stress Testing</h3>
+          <p>Parallel adversarial LLM agents inspect candidate builds via headless disassembly, CFG/import hygiene gates, and 5,000-query black-box surrogate probes to issue quantitative AI-Resistance Certificates.</p>
+        </div>
+        <div class="card">
+          <h3>Automated Python-to-Rust Kernel Partitioning</h3>
+          <p>AI-assisted static analysis identifies clone-vulnerable proprietary functions in customer repositories and synthesizes quantized nonlinear DAG assets with zero-copy Rust and Python enclave bindings.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 BBYY AI &bull; AegisMorph Security Research (<span style="font-family:var(--mono);">bbyyai.com</span>). All rights reserved.</div>
+      <div>Early-Access &amp; Research Inquiries: <span style="color: var(--text); font-family: var(--mono);">founder@bbyyai.com</span></div>
+    </footer>
+  </main>
+</body>
+</html>
