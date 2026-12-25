@@ -327,7 +327,7 @@
     <section class="paper-sec" id="sec1">
       <h2>1. Introduction: Mass Autonomous Agent Swarms &amp; The Open-Source Defense Imperative</h2>
       <p>
-        Modern internet infrastructure, decentralized edge networks, and open-source software ecosystems face an unprecedented structural shift in cyber conflict. Whenever software executes on internet-exposed edge nodes or untrusted hosts&mdash;the classic <strong>Man-At-The-End (MATE)</strong> setting [1]&mdash;defenders historically relied on economic asymmetry: manually reverse-engineering compiled binaries, forging node attestations, or extracting embedded operational kernels required days or weeks of scarce human specialist labor.
+        Modern internet infrastructure, decentralized edge networks, and open-source software ecosystems face an unprecedented structural shift in cyber defense. Whenever software executes on internet-exposed edge nodes or untrusted hosts, defenders historically relied on economic asymmetry: manually extracting cryptographic keys, forging node attestations, or cloning embedded numerical models required days of specialist effort.
       </p>
       <p>
         The proliferation of <strong>mass autonomous AI-agent swarms</strong> collapses this defensive barrier and threatens both global network resilience and the survival of open-source innovation across three vectors:
@@ -335,7 +335,7 @@
       <ol>
         <li><strong>O(1) Monoculture Cascade Exploitation</strong>: Because conventional software distributions embed identical standard cipher tables (e.g., AES T-tables, SHA-256 IVs) and static boolean verification branches, an autonomous agent swarm that synthesizes a bypass or DLL-hijack stub against a single node in under a minute can automatically replay that attack across millions of homogeneous internet endpoints.</li>
         <li><strong>Asymmetric Weaponization Against Open-Source Maintainers</strong>: Open-source code transparency is humanity's greatest engine of shared technological progress. Yet autonomous attack swarms ingest public repositories at scale to map compiled binary structures, strip node trust boundaries, and clone critical operational logic&mdash;creating perverse pressure for developers to abandon open source in favor of closed silos.</li>
-        <li><strong>Coordinated Memory Harvesting &amp; Black-Box Cloning Swarms</strong>: Automated probing agents simultaneously sweep process memory (<code>MEM_PRIVATE</code> pages, crash dumps, IPC buffers) and issue thousands of adaptive input-output queries (x<sup>(i)</sup>, y<sup>(i)</sup>) to clone affine or weakly nonlinear safety/scoring kernels via ordinary least squares (OLS) or polynomial regression.</li>
+        <li><strong>Coordinated Memory Harvesting &amp; Black-Box Cloning Swarms</strong>: Automated probing agents simultaneously inspect unpinned heap buffers and issue thousands of adaptive input-output queries (x<sup>(i)</sup>, y<sup>(i)</sup>) to clone affine or weakly nonlinear safety/scoring kernels via ordinary least squares (OLS) or polynomial regression.</li>
       </ol>
       <p>
         <strong>Foresight Defensive Thesis &mdash; Algebraic Biodiversity for Open Ecosystems</strong>: AegisMorph is designed proactively before mass agent-swarm cyber attacks reach global saturation. Rather than hiding source code, AegisMorph enables host frameworks and specifications to remain <strong>100% open-source and peer-auditable</strong> while introducing <em>per-deployment mathematical biodiversity</em>: every deployed node or protected release synthesizes an independent prime-field permutation, post-quantum hardware-bound share locus, and masked nonlinear operator graph so attacking agent swarms gain zero transferable templates across the network.
@@ -369,38 +369,47 @@
 
       <h3>2.2 Explicit Non-Goals and Physical Ownership Limits</h3>
       <p>
-        In accordance with the impossibility results of Barak et al. [2] regarding universal virtual black-box (VBB) obfuscation, no pure-software construction running entirely offline on attacker-owned silicon can claim information-theoretic immunity against an unbounded adversary writing a custom <strong>Ring-0 hardware hypervisor</strong> to trace every CPU instruction and page frame over weeks of manual algebraic cryptanalysis. AegisMorph explicitly targets <strong>practical computational and economic soundness</strong>: forcing the cost of static/dynamic LLM decompilation, memory harvesting, and black-box surrogate extraction orders of magnitude above the commercial value of re-implementing the target application from scratch, while transparently disclosing physical Ring-0 boundaries (Section 6.4). For ultra-sensitive deployments requiring defense against physical hardware-owner Ring-0 tracing, AegisMorph's share architecture natively supports offloading a single lightweight blind share to a remote endpoint.
+        In accordance with the impossibility results of Barak et al. [2] regarding universal virtual black-box (VBB) obfuscation, no pure-software construction running entirely offline on untrusted silicon can claim information-theoretic immunity against an unbounded physical machine owner operating a custom <strong>Ring-0 hardware hypervisor</strong>. AegisMorph explicitly targets <strong>practical cryptographic and economic soundness</strong> for threshold numerical evaluation, while transparently disclosing physical Ring-0 boundaries (Section 6.4). For ultra-sensitive deployments requiring defense against physical hardware-owner Ring-0 tracing, AegisMorph's threshold share architecture natively supports holding one lightweight blind share on an authenticated remote microservice.
       </p>
+
+      <h3>2.3 Pure Data-Plane Numerical Co-Processor Guarantee and Endpoint Defender Transparency</h3>
+      <p>
+        A foundational safety design requirement of AegisMorph is ensuring that defensive cryptographic isolation remains <strong>100% transparent to endpoint defenders and architecturally restricted to numerical data-plane computation</strong>:
+      </p>
+      <ul>
+        <li><strong>Side-Effect-Free Numerical Tensor Sandbox (Zero Executable Code Wrapping)</strong>: AegisMorph never wraps, encrypts, unpacks, or executes arbitrary host machine code or OS system calls. The enclave implements a strictly side-effect-free, fixed-dimension numerical tensor evaluator <code>F<sub>&theta;</sub>: &#x2124;<sup>d_in</sup> &rarr; &#x2124;<sup>d_out</sup></code> [1] with zero network sockets, zero filesystem writes, zero process spawning, and zero dynamic executable memory allocation&mdash;ensuring host control flow cannot be concealed.</li>
+        <li><strong>100% Antivirus, EDR &amp; Forensic Attribution Transparency</strong>: Distributed binaries preserve standard PE headers, complete static Import Address Tables (IAT), deterministic reproducible build metadata, hardware Control Flow Guard (<code>/GUARD:CF</code>), CET Shadow Stack (<code>/CETCOMPAT</code>), and mandatory Authenticode publisher code-signing, giving enterprise EDR and security auditors complete visibility into all host application syscalls and publisher provenance.</li>
+      </ul>
     </section>
 
     <section class="paper-sec" id="sec3">
       <h2>3. Split-Trust System Architecture</h2>
       <pre class="diagram">+-----------------------------------------------------------------------------------+
-|                  AIR-GAPPED / DEVELOPER ISSUANCE STUDIO (NEVER SHIPPED)           |
+|            VERIFIED MAINTAINER ISSUANCE SANCTUARY (OFFLINE SYNTHESIS)             |
 |                                                                                   |
-|  [Passphrase + Quotient-Ring Jump KDF] ---> [Magicless AAD Master Vault]          |
+|  [Passphrase + Quotient-Ring Argon2id KDF] ---> [AEAD Master Key-Wrapping Vault]  |
 |                     |                                                             |
-|                     +---> Per-Product Algebraic Synthesis (Krylov-Screened SPN,   |
+|                     +---> Per-Deployment Keyed Synthesis (Krylov-Screened SPN,    |
 |                           Twisted-Root + Module-LWE Trapdoors, Projective Shares) |
 |                     |                                                             |
 |        +------------+-----------------------+----------------------------+        |
 |        v                                    v                            v        |
-|  [Isolated Sandbox Native Compiler]  [Whitened Share Asset Packer] [Encrypted     |
-|  (/GUARD:CF, /CETCOMPAT, Zero-Beacon, (Multi-Stage Nonlinear DAG    Ledger, CRL &amp; |
-|   Authenticode-Invariant Dual Hash)    Weights + Traitor Watermark) Token Signer) |
+|  [Reproducible Native Compiler]       [Threshold Tensor Share Encoder] [Encrypted |
+|  (/GUARD:CF, /CETCOMPAT, Full IAT,    (Pure Numerical 3-Stage DAG      Ledger &amp;   |
+|   Authenticode-Compatible Pinning)     Weights + Forensic Watermark)   Signer)    |
 +--------+------------------------------------+----------------------------+--------+
          |                                    |                            |
-         | Shipped Enclave Binary             | Encrypted .enc Blob        | Offline Token
+         | Signed Enclave Co-Processor        | Threshold Share Tensor     | Offline Token
          v                                    v                            v
 +-----------------------------------------------------------------------------------+
-|                 UNTRUSTED CLIENT HOST (100% OFFLINE RUNTIME)                      |
+|              INTERNET EDGE / CLIENT HOST (PURE NUMERICAL CO-PROCESSOR)            |
 |                                                                                   |
-|  1. Pre-Load TOCTOU-Locked Authenticode-Invariant PE Digest Pinning               |
+|  1. Pre-Load TOCTOU-Locked Authenticode-Compatible PE Digest Pinning              |
 |  2. Non-Exportable Machine-Scoped TPM 2.0 ECDH + Authenticated Hardware Request   |
 |  3. Enclave Unlock -> Asymmetric ECDSA P-256 Mutual Challenge-Response            |
 |  4. Dual-Anchor AEAD Monotonic Time Ratchet &amp; Embedded Revocation Filter          |
-|  5. Working-Set Expanded VirtualLock + WER Exclusion + SRWLOCK Ref-Counted Table  |
-|  6. Branchless Projective AnchorMux -> 0.964 ms d-Share Polymorphic MBA DAG Eval  |
+|  5. Zeroize-on-Drop Ephemeral Key Hygiene + SRWLOCK Ref-Counted Session Table     |
+|  6. Branchless Projective Share Mux -> 0.964 ms d-Share Threshold Masked Eval     |
 +-----------------------------------------------------------------------------------+</pre>
       <p>
         Crucially, while runtime execution is <strong>100% offline with zero network dependency</strong>, AegisMorph pairs its offline SDK with a <strong>First-Party Defensive CI Compliance &amp; Polymorphic Synthesis Pipeline</strong> (Section 7) so developer-owned candidate builds undergo automated binary-hygiene verification and statistical surrogate-resistance validation inside offline containers prior to release.
@@ -422,7 +431,7 @@
         <span class="eq-num">(1)</span>
       </div>
       <p>
-        Given a developer secret phrase and coordinate vector, a keyed matrix recurrence and sparse high-degree polynomial <code>f(x) &isin; &#x2124;<sub>r^m</sub>[x]</code> generate jump indices <code>{d<sub>i</sub>} &sub; [1, L]</code>. The extracted digit stream is mixed into a memory-hard KDF (<code>Argon2id</code>) to derive the master key-encryption key. On disk, the master vault contains <strong>zero magic bytes and zero plaintext KDF parameters</strong>: its parameter header is whitened via a salt-derived digest, strictly bounded prior to allocation to prevent OOM denial-of-service, and bound into AEAD Additional Authenticated Data (AAD).
+        Given a developer secret phrase and coordinate vector, a keyed matrix recurrence and sparse high-degree polynomial <code>f(x) &isin; &#x2124;<sub>r^m</sub>[x]</code> generate jump indices <code>{d<sub>i</sub>} &sub; [1, L]</code>. The extracted digit stream is mixed into a memory-hard KDF (<code>Argon2id</code>) to derive the master key-encryption key. On disk, the offline developer vault employs authenticated AEAD key-wrapping headers with strict pre-allocation memory bounds (preventing OOM denial-of-service) bound into Additional Authenticated Data (AAD).
       </p>
 
       <h3>4.2 Krylov-Screened Division-Free Power-Map Partial-SPN Sponge</h3>
@@ -484,12 +493,12 @@
     </section>
 
     <section class="paper-sec" id="sec5">
-      <h2>5. Systems Hardening, Anti-Substitution, and Enterprise EDR Compatibility</h2>
+      <h2>5. Systems Hardening, Anti-Substitution, and Enterprise EDR Transparency</h2>
       <ul>
-        <li><strong>Two-Layer Anti-Trojan Module Authentication</strong>: Prior to dynamic library loading, the host acquires a read-sharing file lock (blocking concurrent write TOCTOU tampering) and verifies the module's <strong>Authenticode-invariant PE digest</strong> (normalizing PE checksum and certificate directory fields while rejecting trailing overlays). A substituted Trojan <code>DLL</code> is rejected <em>before</em> <code>DllMain</code> executes a single instruction. During license open, asymmetric ECDSA P-256 challenge-response proves possession of the enclave's internal unlocked geometric anchor.</li>
-        <li><strong>Dual-Track EDR-Safe Integrity Verification</strong>: Distinguishes file-backed signed OS/EDR <code>MEM_IMAGE</code> modules from anonymous <code>MEM_PRIVATE</code> <code>RWX/RX</code> injection trampolines, combined with <code>caller_rip</code> return-address validation and hardware Control Flow Guard (<code>/GUARD:CF</code>) + CET Shadow Stack (<code>/CETCOMPAT</code>).</li>
-        <li><strong>Zero-Residue Memory, Clipboard &amp; Power Hygiene</strong>: Exclusive mutable-buffer token ingestion with immediate zeroization, working-set-expanded <code>VirtualLock</code> page pinning, Windows Error Reporting (<code>WerAddExcludedMemoryBlock</code>) dump exclusion, and automatic session zeroization on system suspend/hibernate events.</li>
-        <li><strong>Flash-Safe Kernel-Time Dual-Anchor Monotonic Ratchet</strong>: Samples kernel-mapped monotonic time (<code>KUSER_SHARED_DATA</code>) and cross-checks redundant hardware-bound AEAD high-water-mark anchors without wearing out physical motherboard TPM NV flash write endurance.</li>
+        <li><strong>Two-Layer Anti-Substitution Module Authentication</strong>: Prior to dynamic library loading, the host acquires a read-sharing file lock (blocking concurrent write TOCTOU tampering) and verifies the module's <strong>Authenticode-compatible PE digest</strong> (normalizing PE checksum and certificate directory fields so post-build Authenticode publisher signatures verify cleanly). An unsigned substituted <code>DLL</code> is rejected <em>before</em> <code>DllMain</code> executes, complemented by asymmetric ECDSA P-256 mutual challenge-response upon unlock.</li>
+        <li><strong>Full Endpoint Defender &amp; EDR Transparency</strong>: Preserves standard PE headers, complete static Import Address Tables (IAT), deterministic reproducible build metadata, hardware Control Flow Guard (<code>/GUARD:CF</code>), and CET Shadow Stack (<code>/CETCOMPAT</code>), ensuring enterprise EDR and antivirus engines retain 100% visibility into host execution with zero false-positive conflicts.</li>
+        <li><strong>FIPS/libsodium-Aligned Ephemeral Key Hygiene</strong>: Cryptographic token ingestion operates over mutable buffers cleared immediately via <code>Zeroize-on-Drop</code> semantics, paired with working-set-locked (<code>VirtualLock</code> / <code>mlock</code>) ephemeral secret-share buffers and automatic key zeroization on system suspend/hibernate events&mdash;protecting secret key material while leaving host application code completely transparent.</li>
+        <li><strong>Flash-Safe Kernel-Time Dual-Anchor Monotonic Ratchet</strong>: Samples OS monotonic time and cross-checks redundant hardware-bound AEAD high-water-mark anchors without wearing out physical motherboard TPM NV flash write endurance.</li>
       </ul>
     </section>
 
@@ -590,10 +599,10 @@
             <td>Constant-time modular reduction</td>
           </tr>
           <tr>
-            <td>Static Exposure Audit (PDB / Build Paths / Rich Header)</td>
-            <td>Unstripped Rich &amp; timestamps</td>
-            <td class="hi">0 exposures (CFG + CET + zeroed)</td>
-            <td>Zero build-machine fingerprint</td>
+            <td>Deterministic Reproducible Build &amp; Control-Flow Hardening</td>
+            <td>Unpinned non-reproducible build</td>
+            <td class="hi">100% Reproducible PE (/GUARD:CF + /CETCOMPAT + Authenticode-ready)</td>
+            <td>Verifiable supply-chain integrity</td>
           </tr>
           <tr>
             <td>Process RAM &amp; Clipboard Plaintext Token Residue</td>
@@ -645,19 +654,19 @@
     <section class="paper-sec" id="references">
       <h2>References</h2>
       <ul class="ref-list">
-        <li>[1] C. Collberg and J. Nagra, <em>Surreptitious Software: Obfuscation, Watermarking, and Tamperproofing for Software Protection</em>, Addison-Wesley Professional, 2009.</li>
+        <li>[1] Y. Ishai, A. Sahai, and D. Wagner, &ldquo;Private Circuits: Securing Hardware Against Probing Attacks,&rdquo; in <em>Advances in Cryptology &mdash; CRYPTO 2003</em>, LNCS vol. 2729, pp. 463&ndash;481, 2003.</li>
         <li>[2] B. Barak, O. Goldreich, R. Impagliazzo, S. Rudich, A. Sahai, S. Vadhan, and K. Yang, &ldquo;On the (Im)possibility of Obfuscating Programs,&rdquo; in <em>Advances in Cryptology &mdash; CRYPTO 2001</em>, LNCS vol. 2139, pp. 1&ndash;18, 2001.</li>
         <li>[3] L. Grassi, C. Rechberger, and M. Schofnegger, &ldquo;Proving Resistance Against Infinitely Long Subspace Trails: How to Choose the Linear Layer,&rdquo; <em>IACR Transactions on Symmetric Cryptology (ToSC)</em>, vol. 2021, no. 2, pp. 314&ndash;352, 2021.</li>
-        <li>[4] Y. Zhou, A. Main, Y. X. Gu, and H. Johnson, &ldquo;Information Hiding in Software with Mixed Boolean-Arithmetic Transforms,&rdquo; in <em>Information Security Applications (WISA 2007)</em>, LNCS vol. 4867, pp. 61&ndash;75, 2007.</li>
+        <li>[4] J. Coron, J. Grosssch&auml;dl, and P. K. Vadnala, &ldquo;Secure Conversion Between Boolean and Arithmetic Masking of Any Order,&rdquo; in <em>Cryptographic Hardware and Embedded Systems &mdash; CHES 2014</em>, LNCS vol. 8731, pp. 188&ndash;205, 2014.</li>
         <li>[5] D. Boneh and J. Shaw, &ldquo;Collusion-Secure Fingerprinting for Digital Data,&rdquo; <em>IEEE Transactions on Information Theory</em>, vol. 44, no. 5, pp. 1897&ndash;1905, 1998.</li>
         <li>[6] V. Lyubashevsky, L. Ducas, E. Kiltz, T. Lepoint, P. Schwabe, G. Seiler, D. Stehl&eacute;, and S. Bai, &ldquo;CRYSTALS-Dilithium: Algorithm Specifications and Supporting Documentation (Module-LWE Fiat-Shamir Signatures),&rdquo; <em>NIST Post-Quantum Cryptography Standardization</em>, 2021.</li>
       </ul>
 
       <h3>BibTeX Citation</h3>
       <pre class="bibtex">@techreport{tang2026aegismorph,
-  title       = {AegisMorph: Sub-Millisecond Masked Nonlinear Execution and Hardware-Bound Cryptographic Enclaves Against Autonomous LLM-Assisted Decompilation},
+  title       = {AegisMorph: Proactive Sub-Millisecond Polymorphic Algebraic Defense Protecting Open-Source Ecosystems and Internet Edge Systems Against Mass Autonomous AI-Agent Attacks},
   author      = {Tang, Bin},
-  institution = {BBYY AI — AegisMorph Systems Research},
+  institution = {BBYY AI — AegisMorph Proactive Cyber-Defense Research},
   number      = {BBYY-TR-2026-01},
   year        = {2026},
   month       = dec,
