@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AegisMorph Technical Whitepaper (BBYY-TR-2026-01) — Proactive Threshold Algebraic Defense Protecting Open Source &amp; Internet Systems Against Mass Autonomous AI-Agent Attacks</title>
   <meta name="description" content="Technical Preprint BBYY-TR-2026-01: Proactive, strictly defensive threshold algebraic co-processing and hardware-bound enclaves protecting open-source ecosystems and internet edge systems against mass autonomous AI-agent attacks." />
   <meta name="tdm-reservation" content="1" />
@@ -39,11 +39,19 @@
       --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       line-height: 1.72;
+      overflow-x: clip;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -51,19 +59,21 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(7, 9, 14, 0.9);
-      backdrop-filter: blur(10px);
+      background: rgba(7, 9, 14, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
     .topbar-inner {
       max-width: 980px;
       margin: 0 auto;
-      padding: 0 24px;
-      height: 62px;
+      padding: 10px 24px;
+      min-height: 62px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 10px 16px;
     }
     .back-link {
       font-weight: 600;
@@ -73,16 +83,21 @@
       align-items: center;
       gap: 8px;
     }
-    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 38px;
       padding: 7px 15px;
       border-radius: 7px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       border: 1px solid var(--border);
       background: var(--panel);
       color: var(--text);
       cursor: pointer;
+      white-space: nowrap;
     }
     .btn-sm.primary {
       background: linear-gradient(135deg, #0284c7, #4f46e5);
@@ -98,16 +113,13 @@
       border-radius: 14px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
     }
-    @media (max-width: 720px) {
-      .paper-shell { margin: 16px; padding: 26px 20px; }
-    }
     .tr-meta {
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px 12px;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--accent);
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -117,20 +129,22 @@
     }
     h1.paper-title {
       font-family: var(--serif);
-      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
-      line-height: 1.26;
+      font-size: clamp(1.42rem, 3.1vw, 2.22rem);
+      line-height: 1.28;
       color: #f8fafc;
       margin-bottom: 18px;
       font-weight: 700;
+      overflow-wrap: break-word;
     }
     .authors {
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: #cbd5e1;
       margin-bottom: 26px;
       padding-bottom: 22px;
       border-bottom: 1px solid var(--border);
+      overflow-wrap: anywhere;
     }
-    .authors .affil { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .authors .affil { color: var(--muted); font-size: 0.87rem; margin-top: 4px; }
     .abstract-box {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -146,7 +160,7 @@
       color: var(--accent);
       margin-bottom: 10px;
     }
-    .abstract-box p { font-size: 0.93rem; color: #dbeafe; margin-bottom: 12px; }
+    .abstract-box p { font-size: 0.93rem; color: #dbeafe; margin-bottom: 12px; overflow-wrap: break-word; }
     .abstract-box p:last-child { margin-bottom: 0; }
     .toc {
       background: rgba(18, 25, 41, 0.55);
@@ -159,38 +173,42 @@
     .toc-title { font-weight: 700; color: #f1f5f9; margin-bottom: 8px; font-size: 0.9rem; }
     .toc-cols {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 6px 24px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 24px;
     }
-    .paper-sec { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .paper-sec { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); scroll-margin-top: 88px; }
     .paper-sec h2 {
       font-family: var(--serif);
-      font-size: 1.42rem;
+      font-size: clamp(1.22rem, 2.4vw, 1.42rem);
+      line-height: 1.32;
       color: #f8fafc;
       margin-bottom: 14px;
     }
     .paper-sec h3 {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
+      line-height: 1.38;
       color: #e2e8f0;
       margin: 22px 0 10px;
     }
-    .paper-sec p { margin-bottom: 14px; color: #cbd5e1; font-size: 0.96rem; }
+    .paper-sec p { margin-bottom: 14px; color: #cbd5e1; font-size: 0.95rem; overflow-wrap: break-word; }
     .paper-sec ul, .paper-sec ol {
-      margin: 10px 0 16px 22px;
+      margin: 10px 0 16px 20px;
       color: #cbd5e1;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
-    .paper-sec li { margin-bottom: 8px; }
+    .paper-sec li { margin-bottom: 8px; overflow-wrap: break-word; }
     .paper-sec li strong { color: #f1f5f9; }
     code {
       font-family: var(--mono);
-      font-size: 0.85em;
+      font-size: 0.84em;
       background: rgba(56, 189, 248, 0.09);
       color: #bae6fd;
       padding: 2px 6px;
       border-radius: 4px;
+      overflow-wrap: anywhere;
     }
     .eq {
+      max-width: 100%;
       background: #060911;
       border: 1px solid var(--border);
       border-left: 3px solid var(--accent-2);
@@ -198,21 +216,25 @@
       padding: 14px 18px;
       margin: 16px 0;
       font-family: var(--mono);
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       color: #e0f2fe;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
     }
-    .eq-num { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+    .eq > span:first-child { min-width: 0; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .eq-num { color: var(--muted); font-size: 0.8rem; white-space: nowrap; flex-shrink: 0; }
     pre.diagram {
+      max-width: 100%;
       background: #060911;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 18px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       font-family: var(--mono);
       font-size: 0.76rem;
       line-height: 1.48;
@@ -225,13 +247,16 @@
       margin: 16px 0 22px;
       font-size: 0.86rem;
       border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
     }
     table.bench th, table.bench td {
-      padding: 10px 12px;
+      padding: 11px 13px;
       border-bottom: 1px solid var(--border);
       text-align: left;
       vertical-align: top;
     }
+    table.bench tr:last-child td { border-bottom: none; }
     table.bench th {
       background: var(--panel);
       color: #f8fafc;
@@ -250,19 +275,90 @@
       margin: 16px 0;
       font-size: 0.9rem;
       color: #d1fae5;
+      overflow-wrap: break-word;
     }
-    .ref-list { list-style: none; margin-left: 0 !important; font-size: 0.88rem !important; }
+    .ref-list { list-style: none; margin-left: 0 !important; font-size: 0.88rem !important; overflow-wrap: anywhere; }
     .ref-list li { margin-bottom: 10px; color: var(--muted); }
     pre.bibtex {
+      max-width: 100%;
       background: #060911;
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 14px 16px;
       font-family: var(--mono);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: #94a3b8;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       margin-top: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .paper-shell { margin: 20px 16px 52px; padding: 32px 26px; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 10px 14px; }
+      .back-link { font-size: 0.84rem; }
+      .btn-sm { padding: 6px 11px; font-size: 0.79rem; min-height: 36px; }
+      .paper-shell { margin: 12px 10px 44px; padding: 22px 16px; border-radius: 12px; }
+      .tr-meta { flex-direction: column; font-size: 0.71rem; }
+      .abstract-box { padding: 16px; }
+      .abstract-box p { font-size: 0.89rem; }
+      .toc { padding: 14px 16px; }
+      .toc-cols { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+      .paper-sec { margin-top: 28px; padding-top: 22px; scroll-margin-top: 112px; }
+      .paper-sec p, .paper-sec ul, .paper-sec ol { font-size: 0.91rem; }
+      .eq {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        padding: 11px 13px;
+        font-size: 0.77rem;
+      }
+      .eq > span:first-child { white-space: nowrap; }
+      .eq-num { align-self: flex-end; font-size: 0.74rem; }
+      pre.diagram, pre.bibtex { font-size: 0.7rem; padding: 12px; }
+
+      table.bench {
+        border: none;
+        background: transparent;
+        border-radius: 0;
+      }
+      table.bench thead { display: none; }
+      table.bench tbody, table.bench tr, table.bench td {
+        display: block;
+        width: 100%;
+      }
+      table.bench tr {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        margin-bottom: 12px;
+        overflow: hidden;
+      }
+      table.bench tr:last-child { margin-bottom: 0; }
+      table.bench td {
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(31, 42, 68, 0.65);
+        font-size: 0.84rem;
+      }
+      table.bench td:first-child {
+        background: rgba(13, 18, 29, 0.85);
+        color: #f8fafc;
+        font-weight: 600;
+      }
+      table.bench td::before {
+        content: attr(data-label);
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
     }
     @media print {
       body { background: #fff; color: #111827; font-size: 10.5pt; line-height: 1.55; }
@@ -284,8 +380,13 @@
       }
       .abstract-box p { color: #111827 !important; }
       code { background: #f1f5f9 !important; color: #0f172a !important; }
+      table.bench { display: table !important; border: 1px solid #cbd5e1 !important; }
+      table.bench thead { display: table-header-group !important; }
+      table.bench tbody { display: table-row-group !important; }
+      table.bench tr { display: table-row !important; border: none !important; margin: 0 !important; }
+      table.bench td, table.bench th { display: table-cell !important; width: auto !important; border-color: #cbd5e1 !important; color: #111827 !important; }
+      table.bench td::before { display: none !important; }
       table.bench th { background: #e2e8f0 !important; color: #000 !important; }
-      table.bench td, table.bench th { border-color: #cbd5e1 !important; color: #111827 !important; }
       table.bench td.hi { color: #065f46 !important; }
       a { color: #0369a1 !important; }
     }
@@ -543,40 +644,40 @@
         </thead>
         <tbody>
           <tr>
-            <td>N = 64 Query Black-Box OLS Surrogate Error (NRMSE)</td>
-            <td>0.00463% (R<sup>2</sup> = 1.0000, cloned)</td>
-            <td class="hi">75.266% (R<sup>2</sup> = &minus;0.2508)</td>
-            <td>16,256&times; higher residual error</td>
+            <td data-label="Evaluation Metric">N = 64 Query Black-Box OLS Surrogate Error (NRMSE)</td>
+            <td data-label="Baseline-L1 / M0">0.00463% (R<sup>2</sup> = 1.0000, cloned)</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">75.266% (R<sup>2</sup> = &minus;0.2508)</td>
+            <td data-label="Security Outcome">16,256&times; higher residual error</td>
           </tr>
           <tr>
-            <td>N = 5,000 Query Full Degree-2 Quadratic Regression Error</td>
-            <td>&lt; 0.001%</td>
-            <td class="hi">59.270% (Surrogate unusable)</td>
-            <td>Defeats high-order regression</td>
+            <td data-label="Evaluation Metric">N = 5,000 Query Full Degree-2 Quadratic Regression Error</td>
+            <td data-label="Baseline-L1 / M0">&lt; 0.001%</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">59.270% (Surrogate unusable)</td>
+            <td data-label="Security Outcome">Defeats high-order regression</td>
           </tr>
           <tr>
-            <td>Active Parameter Utilization Across All Stages</td>
-            <td>91.4% (dead slots present)</td>
-            <td class="hi">100.0% (0 dead slots)</td>
-            <td>Full parameter sensitivity</td>
+            <td data-label="Evaluation Metric">Active Parameter Utilization Across All Stages</td>
+            <td data-label="Baseline-L1 / M0">91.4% (dead slots present)</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">100.0% (0 dead slots)</td>
+            <td data-label="Security Outcome">Full parameter sensitivity</td>
           </tr>
           <tr>
-            <td>Cross-Recipe Output Correlation (r)</td>
-            <td>0.6427 (structural leakage)</td>
-            <td class="hi">0.0692</td>
-            <td>9.29&times; recipe decorrelation</td>
+            <td data-label="Evaluation Metric">Cross-Recipe Output Correlation (r)</td>
+            <td data-label="Baseline-L1 / M0">0.6427 (structural leakage)</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">0.0692</td>
+            <td data-label="Security Outcome">9.29&times; recipe decorrelation</td>
           </tr>
           <tr>
-            <td>Deterministic Mode (&alpha;<sub>wm</sub> = 0) Cross-License Parity</td>
-            <td>Identical</td>
-            <td class="hi">50 / 50 (100% bit-identical)</td>
-            <td>Exact numerical reproducibility</td>
+            <td data-label="Evaluation Metric">Deterministic Mode (&alpha;<sub>wm</sub> = 0) Cross-License Parity</td>
+            <td data-label="Baseline-L1 / M0">Identical</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">50 / 50 (100% bit-identical)</td>
+            <td data-label="Security Outcome">Exact numerical reproducibility</td>
           </tr>
           <tr>
-            <td>Traitor Tracing (&alpha;<sub>wm</sub> &gt; 0) under &plusmn;2&times;10<sup>5</sup> Noise</td>
-            <td>0% (no forensic signal)</td>
-            <td class="hi">50 / 50 (100% ID, Z = 9.53&sigma;)</td>
-            <td>100% leak &amp; collage attribution</td>
+            <td data-label="Evaluation Metric">Traitor Tracing (&alpha;<sub>wm</sub> &gt; 0) under &plusmn;2&times;10<sup>5</sup> Noise</td>
+            <td data-label="Baseline-L1 / M0">0% (no forensic signal)</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">50 / 50 (100% ID, Z = 9.53&sigma;)</td>
+            <td data-label="Security Outcome">100% leak &amp; collage attribution</td>
           </tr>
         </tbody>
       </table>
@@ -593,52 +694,52 @@
         </thead>
         <tbody>
           <tr>
-            <td>Single Hot-Path Enclave Evaluation Latency</td>
-            <td>60.277 ms</td>
-            <td class="hi">0.964 ms (0 disk I/O)</td>
-            <td>62.53&times; speedup (sub-millisecond)</td>
+            <td data-label="Benchmark">Single Hot-Path Enclave Evaluation Latency</td>
+            <td data-label="Baseline-M0">60.277 ms</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">0.964 ms (0 disk I/O)</td>
+            <td data-label="Empirical Outcome">62.53&times; speedup (sub-millisecond)</td>
           </tr>
           <tr>
-            <td>20-Thread Saturated Enclave Throughput</td>
-            <td>156.03 ops/s</td>
-            <td class="hi">9,858.85 ops/s</td>
-            <td>63.19&times; throughput (19.7&times; 500 Hz bar)</td>
+            <td data-label="Benchmark">20-Thread Saturated Enclave Throughput</td>
+            <td data-label="Baseline-M0">156.03 ops/s</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">9,858.85 ops/s</td>
+            <td data-label="Empirical Outcome">63.19&times; throughput (19.7&times; 500 Hz bar)</td>
           </tr>
           <tr>
-            <td>Module Load Disk Read Syscalls</td>
-            <td>658 ReadFile calls</td>
-            <td class="hi">1 single-pass ReadFile</td>
-            <td>&minus;99.85% load I/O overhead</td>
+            <td data-label="Benchmark">Module Load Disk Read Syscalls</td>
+            <td data-label="Baseline-M0">658 ReadFile calls</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">1 single-pass ReadFile</td>
+            <td data-label="Empirical Outcome">&minus;99.85% load I/O overhead</td>
           </tr>
           <tr>
-            <td>CPU Division Instructions in Enclave <code>.text</code></td>
-            <td>0</td>
-            <td class="hi">0 (div/idiv = 0 across ~10<sup>5</sup> insts)</td>
-            <td>Constant-time modular reduction</td>
+            <td data-label="Benchmark">CPU Division Instructions in Enclave <code>.text</code></td>
+            <td data-label="Baseline-M0">0</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">0 (div/idiv = 0 across ~10<sup>5</sup> insts)</td>
+            <td data-label="Empirical Outcome">Constant-time modular reduction</td>
           </tr>
           <tr>
-            <td>Deterministic Reproducible Build &amp; Control-Flow Hardening</td>
-            <td>Unpinned non-reproducible build</td>
-            <td class="hi">100% Reproducible PE (/GUARD:CF + /CETCOMPAT + Authenticode-ready)</td>
-            <td>Verifiable supply-chain integrity</td>
+            <td data-label="Benchmark">Deterministic Reproducible Build &amp; Control-Flow Hardening</td>
+            <td data-label="Baseline-M0">Unpinned non-reproducible build</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">100% Reproducible PE (/GUARD:CF + /CETCOMPAT + Authenticode-ready)</td>
+            <td data-label="Empirical Outcome">Verifiable supply-chain integrity</td>
           </tr>
           <tr>
-            <td>Process RAM &amp; Clipboard Plaintext Token Residue</td>
-            <td>4 immutable heap copies</td>
-            <td class="hi">0 ASCII &amp; 0 raw-frame hits</td>
-            <td>Complete memory hygiene</td>
+            <td data-label="Benchmark">Process RAM &amp; Clipboard Plaintext Token Residue</td>
+            <td data-label="Baseline-M0">4 immutable heap copies</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">0 ASCII &amp; 0 raw-frame hits</td>
+            <td data-label="Empirical Outcome">Complete memory hygiene</td>
           </tr>
           <tr>
-            <td>Multi-Process + Multi-Thread + AV-Lock Burst (336 runs)</td>
-            <td>Share &amp; spinlock contention</td>
-            <td class="hi">336 / 336 (100% pass, 0 UAF)</td>
-            <td>Production concurrency stability</td>
+            <td data-label="Benchmark">Multi-Process + Multi-Thread + AV-Lock Burst (336 runs)</td>
+            <td data-label="Baseline-M0">Share &amp; spinlock contention</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">336 / 336 (100% pass, 0 UAF)</td>
+            <td data-label="Empirical Outcome">Production concurrency stability</td>
           </tr>
           <tr>
-            <td>Unsigned Trojan <code>DLL</code> Substitution Attack</td>
-            <td>Token exposed to fake DLL</td>
-            <td class="hi">0 DllMain insts run &bull; 0 bytes leaked</td>
-            <td>Pre-load pinning verified</td>
+            <td data-label="Benchmark">Unsigned Trojan <code>DLL</code> Substitution Attack</td>
+            <td data-label="Baseline-M0">Token exposed to fake DLL</td>
+            <td class="hi" data-label="AegisMorph-Final (v1.0)">0 DllMain insts run &bull; 0 bytes leaked</td>
+            <td data-label="Empirical Outcome">Pre-load pinning verified</td>
           </tr>
         </tbody>
       </table>
