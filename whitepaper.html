@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AegisMorph Technical Whitepaper (BBYY-TR-2026-01) — Polymorphic Algebraic Execution Against Autonomous LLM Decompilation</title>
+  <meta name="description" content="Technical Preprint BBYY-TR-2026-01: Sub-Millisecond Masked Nonlinear Execution and Hardware-Bound Cryptographic Enclaves Against Autonomous LLM-Assisted Decompilation." />
+  <style>
+    :root {
+      --bg: #07090e;
+      --paper: #0d121d;
+      --panel: #121929;
+      --border: #1f2a44;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --serif: "Georgia", "Cambria", "Times New Roman", Times, serif;
+      --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.72;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(7, 9, 14, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .back-link {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-actions { display: flex; align-items: center; gap: 12px; }
+    .btn-sm {
+      padding: 7px 15px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn-sm.primary {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      border: none;
+      color: #fff;
+    }
+    .paper-shell {
+      max-width: 940px;
+      margin: 36px auto 72px;
+      padding: 48px 52px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    }
+    @media (max-width: 720px) {
+      .paper-shell { margin: 16px; padding: 26px 20px; }
+    }
+    .tr-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    h1.paper-title {
+      font-family: var(--serif);
+      font-size: clamp(1.65rem, 3.1vw, 2.25rem);
+      line-height: 1.26;
+      color: #f8fafc;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+    .authors {
+      font-size: 0.96rem;
+      color: #cbd5e1;
+      margin-bottom: 26px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .authors .affil { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .abstract-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-bottom: 28px;
+    }
+    .abstract-box h2 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .abstract-box p { font-size: 0.93rem; color: #dbeafe; margin-bottom: 12px; }
+    .abstract-box p:last-child { margin-bottom: 0; }
+    .toc {
+      background: rgba(18, 25, 41, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-bottom: 34px;
+      font-size: 0.88rem;
+    }
+    .toc-title { font-weight: 700; color: #f1f5f9; margin-bottom: 8px; font-size: 0.9rem; }
+    .toc-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 6px 24px;
+    }
+    .paper-sec { margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--border); }
+    .paper-sec h2 {
+      font-family: var(--serif);
+      font-size: 1.42rem;
+      color: #f8fafc;
+      margin-bottom: 14px;
+    }
+    .paper-sec h3 {
+      font-size: 1.06rem;
+      color: #e2e8f0;
+      margin: 22px 0 10px;
+    }
+    .paper-sec p { margin-bottom: 14px; color: #cbd5e1; font-size: 0.96rem; }
+    .paper-sec ul, .paper-sec ol {
+      margin: 10px 0 16px 22px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    .paper-sec li { margin-bottom: 8px; }
+    .paper-sec li strong { color: #f1f5f9; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.85em;
+      background: rgba(56, 189, 248, 0.09);
+      color: #bae6fd;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .eq {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-2);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-family: var(--mono);
+      font-size: 0.87rem;
+      color: #e0f2fe;
+      overflow-x: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .eq-num { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+    pre.diagram {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+      margin: 16px 0;
+    }
+    table.bench {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 22px;
+      font-size: 0.86rem;
+      border: 1px solid var(--border);
+    }
+    table.bench th, table.bench td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    table.bench th {
+      background: var(--panel);
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    table.bench td.hi {
+      font-family: var(--mono);
+      color: var(--ok);
+      font-weight: 600;
+    }
+    .status-callout {
+      background: rgba(52, 211, 153, 0.07);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      font-size: 0.9rem;
+      color: #d1fae5;
+    }
+    .ref-list { list-style: none; margin-left: 0 !important; font-size: 0.88rem !important; }
+    .ref-list li { margin-bottom: 10px; color: var(--muted); }
+    pre.bibtex {
+      background: #060911;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: #94a3b8;
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+    @media print {
+      body { background: #fff; color: #111827; font-size: 10.5pt; line-height: 1.55; }
+      .topbar { display: none !important; }
+      .paper-shell {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        background: #fff;
+      }
+      h1.paper-title, .paper-sec h2, .paper-sec h3, .paper-sec li strong { color: #000 !important; }
+      .paper-sec p, .paper-sec li, .authors { color: #1f2937 !important; }
+      .abstract-box, .toc, .eq, pre.diagram, pre.bibtex, .status-callout {
+        background: #f8fafc !important;
+        color: #111827 !important;
+        border-color: #cbd5e1 !important;
+      }
+      .abstract-box p { color: #111827 !important; }
+      code { background: #f1f5f9 !important; color: #0f172a !important; }
+      table.bench th { background: #e2e8f0 !important; color: #000 !important; }
+      table.bench td, table.bench th { border-color: #cbd5e1 !important; color: #111827 !important; }
+      table.bench td.hi { color: #065f46 !important; }
+      a { color: #0369a1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; AegisMorph (BBYY AI) Overview</a>
+      <div class="top-actions">
+        <a class="btn-sm" href="#evaluation">Jump to Benchmarks</a>
+        <button class="btn-sm primary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <article class="paper-shell">
+    <div class="tr-meta">
+      <span>Technical Report BBYY-TR-2026-01 &bull; Public Parameterized Edition v1.0</span>
+      <span>Published: December 2026 &bull; Systems &amp; Cryptographic Engineering</span>
+    </div>
+
+    <h1 class="paper-title">AegisMorph: Sub-Millisecond Masked Nonlinear Execution and Hardware-Bound Cryptographic Enclaves Against Autonomous LLM-Assisted Decompilation</h1>
+
+    <div class="authors">
+      <div><strong>Bin Tang</strong> &mdash; Founder &amp; Lead Architect, BBYY AI (AegisMorph Systems Research)</div>
+      <div class="affil">Taipei, Taiwan &bull; Correspondence: <code>binbao52000@bbyyai.com</code> &bull; Web: <a href="https://bbyyai.com">https://bbyyai.com</a></div>
+    </div>
+
+    <div class="abstract-box" id="abstract">
+      <h2>Abstract</h2>
+      <p>
+        The rapid maturation of frontier code-reasoning Large Language Models (LLMs), combined with automated reverse-engineering orchestrators (integrating headless disassemblers, decompilers, dynamic binary instrumentation, and SMT solvers), has collapsed the effective lifespan of conventional client-side software protection. Traditional packers, control-flow flatteners, and boolean license gates (<code>if-valid-then-execute</code>) routinely fall within minutes to autonomous LLM agents capable of locating semantic beacons, synthesizing memory-dump hooks, or fitting black-box surrogate models over linear proprietary kernels.
+      </p>
+      <p>
+        We present <strong>AegisMorph</strong>, a split-trust software protection and offline cryptographic authorization architecture engineered specifically against autonomous LLM-assisted Man-At-The-End (MATE) adversaries. Rather than guarding plaintext business logic behind an external decision branch, AegisMorph compiles proprietary computational kernels into a <strong>parameterized multi-stage nonlinear operator directed acyclic graph (DAG)</strong> whose active weights are permanently fragmented across an incomplete <strong>finite projective incidence design BIBD(v, k, &lambda;)</strong>. An offline, hardware-bound authorization envelope&mdash;secured jointly by a <strong>quadratic-nonresidue twisted root trapdoor</strong>, a <strong>post-quantum Module-LWE lattice signature</strong>, and <strong>non-exportable machine-level TPM 2.0 ECDH key agreement</strong>&mdash;supplies the missing geometric incidence share required to collapse an internal algebraic anchor offset &Delta; &rarr; 0 (mod P) without conditional branching. At runtime, weights are never reconstructed in contiguous memory; instead, evaluation proceeds directly over <strong>d-share (d &ge; 3) re-randomized representations using polymorphic 2W-bit wide-word Mixed Boolean-Arithmetic (MBA)</strong> with zero-sum ephemeral mask cancellation, coupled to continuous wide-word memory self-measurement and physical page locking.
+      </p>
+      <p>
+        To prevent corpus memorization and template matching by foundation models, AegisMorph replaces fixed cryptographic S-boxes and public round constants with per-product instances drawn from a <strong>Krylov-screened power-map partial-SPN permutation family over prime fields &#x1D53D;<sub>P</sub></strong> (gcd(&alpha;, P&minus;1) = 1, division-free modular reduction). In empirical ablation benchmarks, AegisMorph reduces hot-path enclave evaluation latency by <strong>62.5&times;</strong> (from 60.277 ms to <strong>0.964 ms</strong>, sustaining <strong>9,858.85 ops/s</strong> across 20 concurrent threads with zero disk I/O), raises black-box ordinary least-squares extraction error from 0.00463% (1st-order baseline) to <strong>75.266%</strong> at N = 64 queries, maintains <strong>59.270%</strong> residual error against N = 5,000-query high-dimensional quadratic polynomial regression, and achieves <strong>100% (50/50, Z = 9.53&sigma;)</strong> traitor attribution via continuous weight-space watermarking under heavy output perturbation.
+      </p>
+    </div>
+
+    <nav class="toc" aria-label="Table of Contents">
+      <div class="toc-title">Contents</div>
+      <div class="toc-cols">
+        <a href="#sec1">1. Introduction &amp; Contributions</a>
+        <a href="#sec2">2. Threat Model &amp; Theoretical Boundaries</a>
+        <a href="#sec3">3. Split-Trust System Architecture</a>
+        <a href="#sec4">4. Parameterized Mathematical Constructions</a>
+        <a href="#sec5">5. Systems Hardening &amp; Enterprise EDR Safety</a>
+        <a href="#evaluation">6. Empirical Evaluation &amp; Ablation Study</a>
+        <a href="#sec7">7. Autonomous AI Red-Team Cloud Roadmap</a>
+        <a href="#references">References &amp; BibTeX Citation</a>
+      </div>
+    </nav>
+
+    <section class="paper-sec" id="sec1">
+      <h2>1. Introduction</h2>
+      <p>
+        Client-distributed commercial software&mdash;spanning industrial CAD/CAE solvers, quantitative signal processors, generative media pipelines, and specialized local AI tooling&mdash;faces an asymmetric existential threat. Once a binary is delivered to an untrusted host, the defender operates under the <strong>Man-At-The-End (MATE)</strong> threat model [1]: the adversary possesses full administrative privileges over the execution environment, static disassembly/decompilation suites, memory inspection APIs, and black-box query access.
+      </p>
+      <p>
+        Historically, MATE exploitation required scarce human reverse-engineering expertise, imposing an economic barrier sufficient to deter casual piracy and logic theft. Autonomous LLM reverse-engineering agents have fundamentally altered this cost curve across three attack surfaces:
+      </p>
+      <ol>
+        <li><strong>Semantic Beacon &amp; Branch Elimination</strong>: LLM agents rapidly scan decompiled pseudo-C and string/constant tables to identify standard cryptographic constants (e.g., AES T-tables, SHA-256 IVs), license error paths, and validation predicates, synthesizing one-byte control-flow patches or fake stub libraries (<code>DLL</code> proxying/hijacking) in under a minute.</li>
+        <li><strong>Dynamic Unpacking &amp; Heap Harvesting</strong>: Wrapper-style protectors that decrypt code or proprietary parameters in bulk prior to execution expose contiguous plaintext windows in <code>MEM_PRIVATE</code> pages, swap files (<code>pagefile.sys</code>), crash dumps, or clipboard/IPC buffers.</li>
+        <li><strong>Black-Box Surrogate Cloning</strong>: Even when binary control flow is heavily obfuscated, if the underlying protected computation reduces to a first-order affine or weakly nonlinear transformation, an automated agent holding a single legitimate license can query input-output pairs (x<sup>(i)</sup>, y<sup>(i)</sup>) and recover an exact functional clone via ordinary least squares (OLS) or symbolic regression without reading assembly instructions.</li>
+      </ol>
+
+      <h3>1.1 Summary of Technical Contributions</h3>
+      <p>
+        AegisMorph addresses all three failure modes simultaneously while preserving <strong>100% pure-offline client execution</strong> and <strong>zero false-positive interference with enterprise Endpoint Detection and Response (EDR) / antivirus hooks</strong>:
+      </p>
+      <ul>
+        <li><strong>Template-Resistant Parameterized Algebraic Primitives (Section 4.1&ndash;4.2)</strong>: We formalize a per-application primitive synthesis pipeline combining a sparse prime-power quotient-ring entropy jump extractor over &#x2124;<sub>r<sup>m</sup></sub> (for offline master vault derivation) with a division-free, Krylov-subspace-screened power-map partial-SPN sponge over &#x1D53D;<sub>P</sub>. Every protected product receives an independent algebraic instance absent from public pre-training corpora, preventing constant-table signature matching.</li>
+        <li><strong>Conjunctive Hybrid Post-Quantum &amp; Hardware-Locked Offline Envelopes (Section 4.3)</strong>: Authorization tokens enforce a conjunctive verification predicate (Verify<sub>twist</sub> &and; Verify<sub>MLWE</sub>) combining a classical quadratic-nonresidue twisted modular root trapdoor with a post-quantum Module-LWE lattice signature, bound to machine-scoped non-exportable TPM 2.0 keys, redundant monotonic time ratchets, and a signature-invariant executable digest.</li>
+        <li><strong>Branchless Projective Incidence Splitting &amp; Multi-Stage Nonlinear MBA DAG (Section 4.4&ndash;4.5)</strong>: We replace boolean license checks with geometric secret completion over a finite projective incidence structure BIBD(v, k, &lambda;), feeding a multi-stage nonlinear operator DAG evaluated over d-share polymorphic wide-word MBA with optional per-license weight-space traitor tracing.</li>
+        <li><strong>Pre-Load Anti-Substitution &amp; Sub-Millisecond Systems Engineering (Section 5&ndash;6)</strong>: We design a read-locked pre-load executable invariant pinning and asymmetric elliptic-curve enclave challenge-response protocol, achieving 0.964 ms hot-path execution, zero plaintext RAM/clipboard residue, and 336/336 conflict-free multi-process concurrency.</li>
+      </ul>
+    </section>
+
+    <section class="paper-sec" id="sec2">
+      <h2>2. Threat Model and Theoretical Boundaries</h2>
+      <h3>2.1 Autonomous MATE Adversary Capabilities</h3>
+      <p>
+        We consider an adversary &#x1D49C; equipped with frontier code-reasoning LLMs coupled to automated binary analysis toolchains (headless disassemblers, Capstone, process memory scanners, import/export proxy builders, and numerical optimization libraries). &#x1D49C; may:
+      </p>
+      <ul>
+        <li>Perform arbitrary static analysis, signature scanning, symbolic execution, and decompilation on all distributed binaries and encrypted asset blobs;</li>
+        <li>Attempt <code>DLL</code> substitution (Trojan enclave modules) to harvest authorization tokens or spoof verification results to the host application;</li>
+        <li>Inspect user-mode process memory, standard input buffers, system clipboards, and crash dumps during live execution;</li>
+        <li>Acquire up to Q &ge; 1 legitimate hardware-bound licenses to issue adaptive black-box queries {x<sup>(q)</sup>}<sub>q=1..N</sub> in an attempt to fit a surrogate model F&#x0302;(x) &approx; F<sub>&theta;</sub>(x) or redistribute outputs without attribution;</li>
+        <li>Roll back system clocks or attempt downgrade attacks onto virtualized environments lacking hardware security modules.</li>
+      </ul>
+
+      <h3>2.2 Explicit Non-Goals and Physical Ownership Limits</h3>
+      <p>
+        In accordance with the impossibility results of Barak et al. [2] regarding universal virtual black-box (VBB) obfuscation, no pure-software construction running entirely offline on attacker-owned silicon can claim information-theoretic immunity against an unbounded adversary writing a custom <strong>Ring-0 hardware hypervisor</strong> to trace every CPU instruction and page frame over weeks of manual algebraic cryptanalysis. AegisMorph explicitly targets <strong>practical computational and economic soundness</strong>: forcing the cost of static/dynamic LLM decompilation, memory harvesting, and black-box surrogate extraction orders of magnitude above the commercial value of re-implementing the target application from scratch, while transparently disclosing physical Ring-0 boundaries (Section 6.4). For ultra-sensitive deployments requiring defense against physical hardware-owner Ring-0 tracing, AegisMorph's share architecture natively supports offloading a single lightweight blind share to a remote endpoint.
+      </p>
+    </section>
+
+    <section class="paper-sec" id="sec3">
+      <h2>3. Split-Trust System Architecture</h2>
+      <pre class="diagram">+-----------------------------------------------------------------------------------+
+|                  AIR-GAPPED / DEVELOPER ISSUANCE STUDIO (NEVER SHIPPED)           |
+|                                                                                   |
+|  [Passphrase + Quotient-Ring Jump KDF] ---> [Magicless AAD Master Vault]          |
+|                     |                                                             |
+|                     +---> Per-Product Algebraic Synthesis (Krylov-Screened SPN,   |
+|                           Twisted-Root + Module-LWE Trapdoors, Projective Shares) |
+|                     |                                                             |
+|        +------------+-----------------------+----------------------------+        |
+|        v                                    v                            v        |
+|  [Isolated Sandbox Native Compiler]  [Whitened Share Asset Packer] [Encrypted     |
+|  (/GUARD:CF, /CETCOMPAT, Zero-Beacon, (Multi-Stage Nonlinear DAG    Ledger, CRL &amp; |
+|   Authenticode-Invariant Dual Hash)    Weights + Traitor Watermark) Token Signer) |
++--------+------------------------------------+----------------------------+--------+
+         |                                    |                            |
+         | Shipped Enclave Binary             | Encrypted .enc Blob        | Offline Token
+         v                                    v                            v
++-----------------------------------------------------------------------------------+
+|                 UNTRUSTED CLIENT HOST (100% OFFLINE RUNTIME)                      |
+|                                                                                   |
+|  1. Pre-Load TOCTOU-Locked Authenticode-Invariant PE Digest Pinning               |
+|  2. Non-Exportable Machine-Scoped TPM 2.0 ECDH + Authenticated Hardware Request   |
+|  3. Enclave Unlock -> Asymmetric ECDSA P-256 Mutual Challenge-Response            |
+|  4. Dual-Anchor AEAD Monotonic Time Ratchet &amp; Embedded Revocation Filter          |
+|  5. Working-Set Expanded VirtualLock + WER Exclusion + SRWLOCK Ref-Counted Table  |
+|  6. Branchless Projective AnchorMux -> 0.964 ms d-Share Polymorphic MBA DAG Eval  |
++-----------------------------------------------------------------------------------+</pre>
+      <p>
+        Crucially, while client execution is <strong>100% offline with zero network dependency</strong>, AegisMorph pairs its offline SDK with a developer-side <strong>Autonomous AI Red-Team &amp; Polymorphic CI Pipeline</strong> (Section 7) so candidate binaries undergo automated static exposure audits, decompiler beacon checks, and N = 5,000-query algebraic extraction stress tests prior to release.
+      </p>
+    </section>
+
+    <section class="paper-sec" id="sec4">
+      <h2>4. Parameterized Mathematical Constructions</h2>
+      <p>
+        All public equations below define the <strong>generalized algebraic family</strong> of AegisMorph. Concrete field primes, exponents, incidence permutations, round topologies, and operator dimensions are synthesized per product inside the developer's air-gapped vault and omitted by design under Kerckhoffs's principle.
+      </p>
+
+      <h3>4.1 Sparse Quotient-Ring Digit-Jump Key Derivation</h3>
+      <p>
+        To harden offline master vaults against precomputed rainbow tables and LLM pattern recognition while providing a compact human-memorable algebraic locus, let <code>r</code> be a small odd prime and <code>m &isin; &#x2124;<sup>+</sup></code> be an exponent such that the multiplicative order <code>L = ord<sub>r^m</sub>(b)</code> of base <code>b</code> (gcd(b, r) = 1) yields an astronomical cyclic period <code>L = &Theta;(r<sup>m&minus;1</sup>)</code> exceeding 10<sup>20</sup> digits. Expanding <code>a / r<sup>m</sup></code> in base <code>b</code> produces a deterministic sequence whose <code>d</code>-th digit is computable in <code>O(log d)</code> time without materializing preceding digits:
+      </p>
+      <div class="eq">
+        <span>D<sub>b, r<sup>m</sup></sub>(a, d) = &lfloor; b &middot; (a &middot; b<sup>d&minus;1</sup> mod r<sup>m</sup>) / r<sup>m</sup> &rfloor;</span>
+        <span class="eq-num">(1)</span>
+      </div>
+      <p>
+        Given a developer secret phrase and coordinate vector, a keyed matrix recurrence and sparse high-degree polynomial <code>f(x) &isin; &#x2124;<sub>r^m</sub>[x]</code> generate jump indices <code>{d<sub>i</sub>} &sub; [1, L]</code>. The extracted digit stream is mixed into a memory-hard KDF (<code>Argon2id</code>) to derive the master key-encryption key. On disk, the master vault contains <strong>zero magic bytes and zero plaintext KDF parameters</strong>: its parameter header is whitened via a salt-derived digest, strictly bounded prior to allocation to prevent OOM denial-of-service, and bound into AEAD Additional Authenticated Data (AAD).
+      </p>
+
+      <h3>4.2 Krylov-Screened Division-Free Power-Map Partial-SPN Sponge</h3>
+      <p>
+        Standard ciphers (AES, SHA-2, Blake2) leave unmistakable instruction and constant signatures in compiled binaries. AegisMorph synthesizes a per-product algebraic sponge over a structured word-aligned prime field &#x1D53D;<sub>P</sub> supporting constant-time shift-and-subtract reduction (<strong>zero CPU <code>div</code>/<code>idiv</code> instructions across the entire <code>.text</code> segment</strong>, eliminating variable-latency division side channels):
+      </p>
+      <ol>
+        <li><strong>Bijective Power S-Box</strong>: Select an odd exponent &alpha; &ge; 3 satisfying <code>gcd(&alpha;, P &minus; 1) = 1</code>, ensuring <code>S(x) = x<sup>&alpha;</sup> mod P</code> is a bijection over &#x1D53D;<sub>P</sub>.</li>
+        <li><strong>HADES / Partial-SPN Topology &amp; Algebraic Degree</strong>: Over state width <code>w</code>, apply <code>R<sub>F</sub>/2</code> external full rounds, <code>R<sub>P</sub></code> internal partial rounds (applying <code>S(&middot;)</code> solely to lane 0), and <code>R<sub>F</sub>/2</code> terminal full rounds such that <code>&alpha;<sup>R</sup> &gt; 2<sup>128</sup></code>, defeating algebraic interpolation and Gr&ouml;bner basis attacks.</li>
+        <li><strong>Full-Dimension Krylov Subspace Trail Screening</strong>: Following Grassi et al. [3], candidate Cauchy MDS matrices <code>M &isin; &#x1D53D;<sub>P</sub><sup>w&times;w</sup></code> are accepted during product synthesis if and only if for all periods <code>1 &le; &tau; &le; w</code>, every entry of <code>M<sup>&tau;</sup></code> is non-zero and both row-observability and column-controllability Krylov matrices achieve full rank <code>w</code> over &#x1D53D;<sub>P</sub>:</li>
+      </ol>
+      <div class="eq">
+        <span>rank<sub>&#x1D53D;_P</sub>([e<sub>0</sub><sup>T</sup>; e<sub>0</sub><sup>T</sup>M<sup>&tau;</sup>; &hellip;; e<sub>0</sub><sup>T</sup>(M<sup>&tau;</sup>)<sup>w&minus;1</sup>]) = w, &nbsp;&nbsp; rank<sub>&#x1D53D;_P</sub>([e<sub>0</sub>, M<sup>&tau;</sup>e<sub>0</sub>, &hellip;, (M<sup>&tau;</sup>)<sup>w&minus;1</sup>e<sub>0</sub>]) = w</span>
+        <span class="eq-num">(2)</span>
+      </div>
+      <p>
+        <strong>Exact Sparse Matrix Factorization</strong>: Because internal partial rounds apply nonlinearity only to lane 0, linear diffusion across the <code>R<sub>P</sub></code> internal rounds is pre-factored into sparse rank-1 updates, reducing per-round field multiplications from <code>O(w<sup>2</sup>)</code> to <code>O(w)</code> (&gt;80% multiplication reduction) while remaining bit-for-bit identical to the dense specification.
+      </p>
+
+      <h3>4.3 Conjunctive Hybrid Post-Quantum &amp; Quadratic-Twist Hardware-Bound Envelope</h3>
+      <p>
+        To guarantee existential unforgeability under chosen-message attack (EUF-CMA) against both classical and quantum keygen-forgery adversaries, offline license frames enforce a <strong>strict conjunctive verification predicate</strong> <code>Verify<sub>hyb</sub>(&mu;, &sigma;<sub>A</sub>, &sigma;<sub>B</sub>) = Verify<sub>twist</sub>(&mu;, &sigma;<sub>A</sub>) &and; Verify<sub>MLWE</sub>(&mu;, &sigma;<sub>B</sub>)</code>, with the entire wire frame stream-whitened:
+      </p>
+      <div class="eq">
+        <span>Lane A (Twisted Root): &nbsp; e &middot; &gamma;<sup>b</sup> &middot; (s*)<sup>2</sup> &equiv; H (mod N), &nbsp;&nbsp; (&gamma;/p) = &minus;1, (&gamma;/q) = +1</span>
+        <span class="eq-num">(3a)</span>
+      </div>
+      <div class="eq">
+        <span>Lane B (Module-LWE): &nbsp; t = A&middot;s<sub>1</sub> + s<sub>2</sub> (mod q), &nbsp; c = H(A&middot;z<sub>1</sub> + z<sub>2</sub> &minus; c&middot;t mod q, &mu;), &nbsp; ||z||<sub>&infin;</sub> &le; B<sub>norm</sub></span>
+        <span class="eq-num">(3b)</span>
+      </div>
+      <p>
+        Client hardware request codes authenticate a multi-component hardware fingerprint alongside a non-exportable <strong>machine-scoped TPM 2.0 elliptic-curve public key</strong> [6]. During token issuance, an ephemeral ECDH shared secret <code>S<sub>TPM</sub></code> is mixed with tolerant hardware sub-keys and the enclave binary's signature-invariant revision tag to wrap the missing geometric share. Enclave policy natively rejects software-only downgrade tokens on TPM-capable hosts.
+      </p>
+
+      <h3>4.4 Branchless Finite Projective Incidence Secret Splitting</h3>
+      <p>
+        AegisMorph separates user-facing activation diagnostics from core computational key derivation. Let <code>D = (P, B)</code> be a symmetric balanced incomplete block design <code>BIBD(v, k, &lambda;)</code> (a finite projective incidence plane of <code>v</code> points and <code>v</code> lines). The master computational root is split across the <code>v</code> incidence points; the shipped binary embeds only an incomplete subset incapable of spanning the incidence lines, while the missing keystone point <code>p*</code> is sealed inside the hardware-bound license envelope:
+      </p>
+      <div class="eq">
+        <span>&Delta;<sub>t</sub> = (PRF(Z<sub>eff</sub>, C<sub>t</sub>) &minus; PRF(Z<sub>ref</sub>, C<sub>t</sub>)) mod P &nbsp;&nbsp; (&Delta;<sub>t</sub> &equiv; 0 iff authentic &amp; untampered)</span>
+        <span class="eq-num">(4)</span>
+      </div>
+      <p>
+        Under any unauthorized binary patch, memory tamper, or forged session state, <code>&Delta;<sub>t</sub> &ne; 0</code> smoothly diverts computation into a deterministic, constant-time decoy trajectory with zero error oracle.
+      </p>
+
+      <h3>4.5 Multi-Stage Nonlinear Operator DAG, d-Share MBA, and Traitor Tracing</h3>
+      <p>
+        Protected business parameters <code>&theta; &isin; &#x2124;<sup>M</sup></code> drive a three-stage nonlinear operator graph <code>F<sub>&theta;</sub>: &#x2124;<sup>d_in</sup> &rarr; &#x2124;<sup>d_out</sup></code> (Stage 0 quadratic input cross-products &amp; piecewise kinks; Stage 1 hyperplane projection, secret-threshold leaky fold, data-dependent LUT jump &amp; Walsh-Hadamard bipolar sign modulation; Stage 2 bilinear hidden self-gating) with 100% active parameter utilization. At session open, weights are re-masked into <code>d &ge; 3</code> ephemeral shares in physical-RAM-locked pages such that <code>&Sigma; t<sub>s,j</sub> = &theta;<sub>j</sub> (mod 2<sup>2W</sup>)</code>, blinded by zero-sum masks <code>&Sigma; &xi;<sub>s,i</sub> &equiv; 0</code> and accumulated via polymorphic Mixed Boolean-Arithmetic identities [4]:
+      </p>
+      <div class="eq">
+        <span>A<sub>i</sub> = &Sigma;<sub>s=0..d&minus;1</sub> (t<sub>s,j</sub> &middot; &phi;<sub>i</sub>(x) + &xi;<sub>s,i</sub>), &nbsp;&nbsp; u + v = 2(u | v) &minus; (u ^ v) = (u &amp; ~v) + 2v &minus; (~u &amp; v)</span>
+        <span class="eq-num">(5)</span>
+      </div>
+      <p>
+        An AEAD-authenticated watermark amplitude <code>&alpha;<sub>wm</sub> &ge; 0</code> supports both <strong>Deterministic Reproducibility Mode</strong> (<code>&alpha;<sub>wm</sub> = 0</code>, bit-identical across all valid licenses) and <strong>Forensic Traitor-Tracing Mode</strong> (<code>&alpha;<sub>wm</sub> &gt; 0</code>, embedding noise-resilient license-unique weight perturbations [5]).
+      </p>
+    </section>
+
+    <section class="paper-sec" id="sec5">
+      <h2>5. Systems Hardening, Anti-Substitution, and Enterprise EDR Compatibility</h2>
+      <ul>
+        <li><strong>Two-Layer Anti-Trojan Module Authentication</strong>: Prior to dynamic library loading, the host acquires a read-sharing file lock (blocking concurrent write TOCTOU tampering) and verifies the module's <strong>Authenticode-invariant PE digest</strong> (normalizing PE checksum and certificate directory fields while rejecting trailing overlays). A substituted Trojan <code>DLL</code> is rejected <em>before</em> <code>DllMain</code> executes a single instruction. During license open, asymmetric ECDSA P-256 challenge-response proves possession of the enclave's internal unlocked geometric anchor.</li>
+        <li><strong>Dual-Track EDR-Safe Integrity Verification</strong>: Distinguishes file-backed signed OS/EDR <code>MEM_IMAGE</code> modules from anonymous <code>MEM_PRIVATE</code> <code>RWX/RX</code> injection trampolines, combined with <code>caller_rip</code> return-address validation and hardware Control Flow Guard (<code>/GUARD:CF</code>) + CET Shadow Stack (<code>/CETCOMPAT</code>).</li>
+        <li><strong>Zero-Residue Memory, Clipboard &amp; Power Hygiene</strong>: Exclusive mutable-buffer token ingestion with immediate zeroization, working-set-expanded <code>VirtualLock</code> page pinning, Windows Error Reporting (<code>WerAddExcludedMemoryBlock</code>) dump exclusion, and automatic session zeroization on system suspend/hibernate events.</li>
+        <li><strong>Flash-Safe Kernel-Time Dual-Anchor Monotonic Ratchet</strong>: Samples kernel-mapped monotonic time (<code>KUSER_SHARED_DATA</code>) and cross-checks redundant hardware-bound AEAD high-water-mark anchors without wearing out physical motherboard TPM NV flash write endurance.</li>
+      </ul>
+    </section>
+
+    <section class="paper-sec" id="evaluation">
+      <h2>6. Empirical Evaluation and Ablation Study</h2>
+      <p>
+        <strong>Hardware Testbed &amp; Reproducible Measurement Protocol</strong>: All benchmarks were executed on a physical x86-64 workstation (14-core / 20-thread desktop x86-64 processor, 64 GB dual-channel DDR5-4800 RAM, NVMe PCIe 4.0 SSD, hardware TPM 2.0 enabled, Windows 10 Pro x64 Build 19045; compiled with native Rust + MSVC x64 release optimization, <code>/GUARD:CF</code>, and <code>/CETCOMPAT</code>). We compare <strong>Baseline-L1</strong> (1st-order affine kernel with external boolean wrapper), <strong>Baseline-M0</strong> (early uncached share prototype), and <strong>AegisMorph-Final</strong> (complete v1.0 release).
+      </p>
+      <ul>
+        <li><em>Black-Box Surrogate Protocol</em>: Adversaries train OLS (N<sub>train</sub> = 64) and full degree-2 quadratic polynomial regression extractors (N<sub>train</sub> = 5,000) on uniform random query vectors and evaluate Normalized Root-Mean-Square Error <code>NRMSE = ||Y<sub>test</sub> &minus; Y&#x0302;<sub>test</sub>||<sub>F</sub> / ||Y<sub>test</sub> &minus; Y&#x0304;<sub>test</sub>||<sub>F</sub></code> and out-of-sample R<sup>2</sup> across N<sub>test</sub> = 1,000 independent held-out inputs.</li>
+        <li><em>Forensic Traitor-Tracing Protocol</em>: Across K = 50 distinct hardware-bound licenses, outputs perturbed by uniform adversarial noise <code>&epsilon;<sub>i</sub> ~ U[&minus;2&times;10<sup>5</sup>, +2&times;10<sup>5</sup>]</code> are correlated against candidate watermark differentials, measuring Top-1 accuracy and standardized Z-score separation.</li>
+        <li><em>Latency &amp; Concurrency Protocol</em>: Single-thread latency averages 1,000 hot-path enclave calls following 50 warm-up iterations via high-resolution OS performance counters; throughput measures 10,000 concurrent evaluations across a 20-thread worker pool.</li>
+      </ul>
+
+      <h3>6.1 Black-Box Surrogate Extraction Resistance &amp; Traitor Attribution</h3>
+      <table class="bench">
+        <thead>
+          <tr>
+            <th>Evaluation Metric</th>
+            <th>Baseline-L1 / M0 (Affine)</th>
+            <th>AegisMorph-Final (v1.0)</th>
+            <th>Security Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>N = 64 Query Black-Box OLS Surrogate Error (NRMSE)</td>
+            <td>0.00463% (R<sup>2</sup> = 1.0000, cloned)</td>
+            <td class="hi">75.266% (R<sup>2</sup> = &minus;0.2508)</td>
+            <td>16,256&times; higher residual error</td>
+          </tr>
+          <tr>
+            <td>N = 5,000 Query Full Degree-2 Quadratic Regression Error</td>
+            <td>&lt; 0.001%</td>
+            <td class="hi">59.270% (Surrogate unusable)</td>
+            <td>Defeats high-order regression</td>
+          </tr>
+          <tr>
+            <td>Active Parameter Utilization Across All Stages</td>
+            <td>91.4% (dead slots present)</td>
+            <td class="hi">100.0% (0 dead slots)</td>
+            <td>Full parameter sensitivity</td>
+          </tr>
+          <tr>
+            <td>Cross-Recipe Output Correlation (r)</td>
+            <td>0.6427 (structural leakage)</td>
+            <td class="hi">0.0692</td>
+            <td>9.29&times; recipe decorrelation</td>
+          </tr>
+          <tr>
+            <td>Deterministic Mode (&alpha;<sub>wm</sub> = 0) Cross-License Parity</td>
+            <td>Identical</td>
+            <td class="hi">50 / 50 (100% bit-identical)</td>
+            <td>Exact numerical reproducibility</td>
+          </tr>
+          <tr>
+            <td>Traitor Tracing (&alpha;<sub>wm</sub> &gt; 0) under &plusmn;2&times;10<sup>5</sup> Noise</td>
+            <td>0% (no forensic signal)</td>
+            <td class="hi">50 / 50 (100% ID, Z = 9.53&sigma;)</td>
+            <td>100% leak &amp; collage attribution</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>6.2 Runtime Latency, Multi-Core Throughput, and Binary Hygiene</h3>
+      <table class="bench">
+        <thead>
+          <tr>
+            <th>Systems &amp; Binary Security Benchmark</th>
+            <th>Baseline-M0 Prototype</th>
+            <th>AegisMorph-Final (v1.0)</th>
+            <th>Empirical Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Single Hot-Path Enclave Evaluation Latency</td>
+            <td>60.277 ms</td>
+            <td class="hi">0.964 ms (0 disk I/O)</td>
+            <td>62.53&times; speedup (sub-millisecond)</td>
+          </tr>
+          <tr>
+            <td>20-Thread Saturated Enclave Throughput</td>
+            <td>156.03 ops/s</td>
+            <td class="hi">9,858.85 ops/s</td>
+            <td>63.19&times; throughput (19.7&times; 500 Hz bar)</td>
+          </tr>
+          <tr>
+            <td>Module Load Disk Read Syscalls</td>
+            <td>658 ReadFile calls</td>
+            <td class="hi">1 single-pass ReadFile</td>
+            <td>&minus;99.85% load I/O overhead</td>
+          </tr>
+          <tr>
+            <td>CPU Division Instructions in Enclave <code>.text</code></td>
+            <td>0</td>
+            <td class="hi">0 (div/idiv = 0 across ~10<sup>5</sup> insts)</td>
+            <td>Constant-time modular reduction</td>
+          </tr>
+          <tr>
+            <td>Static Exposure Audit (PDB / Build Paths / Rich Header)</td>
+            <td>Unstripped Rich &amp; timestamps</td>
+            <td class="hi">0 exposures (CFG + CET + zeroed)</td>
+            <td>Zero build-machine fingerprint</td>
+          </tr>
+          <tr>
+            <td>Process RAM &amp; Clipboard Plaintext Token Residue</td>
+            <td>4 immutable heap copies</td>
+            <td class="hi">0 ASCII &amp; 0 raw-frame hits</td>
+            <td>Complete memory hygiene</td>
+          </tr>
+          <tr>
+            <td>Multi-Process + Multi-Thread + AV-Lock Burst (336 runs)</td>
+            <td>Share &amp; spinlock contention</td>
+            <td class="hi">336 / 336 (100% pass, 0 UAF)</td>
+            <td>Production concurrency stability</td>
+          </tr>
+          <tr>
+            <td>Unsigned Trojan <code>DLL</code> Substitution Attack</td>
+            <td>Token exposed to fake DLL</td>
+            <td class="hi">0 DllMain insts run &bull; 0 bytes leaked</td>
+            <td>Pre-load pinning verified</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>6.3 Paper-Assisted Zero-History AI Red-Team Control Experiment</h3>
+      <p>
+        To verify that publishing AegisMorph's mathematical framework introduces <strong>zero corpus vulnerability</strong> when ingested by frontier LLMs, an independent zero-history AI reverse-engineering agent was provided the full text of this whitepaper alongside a compiled release package (without developer vault secrets). Neither static binary analysis nor paper-guided algebraic inspection yielded any private field primes, exponents, incidence permutations, or protected weights (0% reverse-engineering advantage), confirming strict Kerckhoffs separation.
+      </p>
+
+      <h3>6.4 Transparent Discussion of Pure-Offline Boundaries</h3>
+      <p>
+        As noted in Section 2.2, pure-offline client software cannot prevent a physical machine owner operating a custom Ring-0 hypervisor from tracing hardware execution over unbounded manual effort. For ultra-high-value enterprise deployments requiring protection against physical hardware owners, AegisMorph's split-share boundary supports keeping one lightweight blind share on an online evaluation microservice without modifying host business code.
+      </p>
+    </section>
+
+    <section class="paper-sec" id="sec7">
+      <h2>7. Autonomous AI Red-Team &amp; Polymorphic Build Cloud Roadmap</h2>
+      <div class="status-callout">
+        <strong>Implementation &amp; Deployment Status Transparency:</strong> The pure-offline <strong>AegisMorph Native Enclave SDK (Rust + Python, v1.0)</strong> evaluated in Sections 3&ndash;6 is <strong>production-complete and empirically verified</strong>. The hosted <strong>Multi-Agent AI Red-Team &amp; Polymorphic Build Cloud</strong> below is currently transitioning from our internal multi-agent CLI verification harness into a hosted B2B SaaS platform powered by xAI's <code>Grok API</code>, <code>Grok Build</code>, and <code>Grok Bot</code>.
+      </div>
+      <p>
+        Software vendors adopting client-side protection face two recurring developer bottlenecks: (1) automatically identifying which proprietary functions in a large repository are vulnerable to black-box LLM surrogate cloning, and (2) continuously certifying that newly compiled releases withstand rapidly evolving autonomous reverse-engineering agents. Our hosted developer SaaS cloud integrates three Grok-powered workflows:
+      </p>
+      <ol>
+        <li><strong>Multi-Agent Decompilation Stress-Testing Cloud (<code>Grok API</code>)</strong>: Orchestrates parallel adversarial LLM agents driving headless disassembly, import/beacon hygiene audits, and N = 5,000-query black-box surrogate probes against candidate builds to issue quantitative AI-Resistance Security Certificates prior to customer release.</li>
+        <li><strong>Automated Python-to-Rust Kernel Partitioning (<code>Grok Build</code>)</strong>: Analyzes customer Python, Rust, and C/C++ repositories to partition clone-vulnerable proprietary kernels into quantized multi-stage nonlinear DAG assets with zero-copy native enclave bindings.</li>
+        <li><strong>Developer SecOps &amp; Lifecycle Automation (<code>Grok Bot</code>)</strong>: Automates developer integration triage, binary hygiene gate reporting, and enterprise offline license lifecycle management.</li>
+      </ol>
+    </section>
+
+    <section class="paper-sec" id="references">
+      <h2>References</h2>
+      <ul class="ref-list">
+        <li>[1] C. Collberg and J. Nagra, <em>Surreptitious Software: Obfuscation, Watermarking, and Tamperproofing for Software Protection</em>, Addison-Wesley Professional, 2009.</li>
+        <li>[2] B. Barak, O. Goldreich, R. Impagliazzo, S. Rudich, A. Sahai, S. Vadhan, and K. Yang, &ldquo;On the (Im)possibility of Obfuscating Programs,&rdquo; in <em>Advances in Cryptology &mdash; CRYPTO 2001</em>, LNCS vol. 2139, pp. 1&ndash;18, 2001.</li>
+        <li>[3] L. Grassi, C. Rechberger, and M. Schofnegger, &ldquo;Proving Resistance Against Infinitely Long Subspace Trails: How to Choose the Linear Layer,&rdquo; <em>IACR Transactions on Symmetric Cryptology (ToSC)</em>, vol. 2021, no. 2, pp. 314&ndash;352, 2021.</li>
+        <li>[4] Y. Zhou, A. Main, Y. X. Gu, and H. Johnson, &ldquo;Information Hiding in Software with Mixed Boolean-Arithmetic Transforms,&rdquo; in <em>Information Security Applications (WISA 2007)</em>, LNCS vol. 4867, pp. 61&ndash;75, 2007.</li>
+        <li>[5] D. Boneh and J. Shaw, &ldquo;Collusion-Secure Fingerprinting for Digital Data,&rdquo; <em>IEEE Transactions on Information Theory</em>, vol. 44, no. 5, pp. 1897&ndash;1905, 1998.</li>
+        <li>[6] V. Lyubashevsky, L. Ducas, E. Kiltz, T. Lepoint, P. Schwabe, G. Seiler, D. Stehl&eacute;, and S. Bai, &ldquo;CRYSTALS-Dilithium: Algorithm Specifications and Supporting Documentation (Module-LWE Fiat-Shamir Signatures),&rdquo; <em>NIST Post-Quantum Cryptography Standardization</em>, 2021.</li>
+      </ul>
+
+      <h3>BibTeX Citation</h3>
+      <pre class="bibtex">@techreport{tang2026aegismorph,
+  title       = {AegisMorph: Sub-Millisecond Masked Nonlinear Execution and Hardware-Bound Cryptographic Enclaves Against Autonomous LLM-Assisted Decompilation},
+  author      = {Tang, Bin},
+  institution = {BBYY AI — AegisMorph Systems Research},
+  number      = {BBYY-TR-2026-01},
+  year        = {2026},
+  month       = dec,
+  url         = {https://bbyyai.com/whitepaper.html}
+}</pre>
+    </section>
+  </article>
+  <script>
+    if (new URLSearchParams(window.location.search).get('print') === '1') {
+      window.addEventListener('load', function () { window.print(); });
+    }
+  </script>
+</body>
+</html>
