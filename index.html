@@ -282,9 +282,9 @@
         <div class="metric-desc">Shatters automated black-box model extraction (75.27% OLS error; 59.27% at 5,000 quadratic queries vs. 0.0046% on unprotected baselines).</div>
       </div>
       <div class="card">
-        <div class="metric-val">0 Templates</div>
-        <div class="metric-label">Monoculture Exploit Transferability</div>
-        <div class="metric-desc">Per-deployment Krylov prime-field polymorphism eliminates universal cipher beacons; compromising or studying one repo yields 0% leverage on the network.</div>
+        <div class="metric-val">0 Key Reuse</div>
+        <div class="metric-label">Per-Deployment Key Isolation</div>
+        <div class="metric-desc">Per-deployment keyed prime-field sponges and hardware-bound shares ensure compromising or studying one node yields 0% credential transferability across the network.</div>
       </div>
       <div class="card">
         <div class="metric-val">100% (9.53&sigma;)</div>
@@ -331,6 +331,9 @@
           <p>Open-source infrastructure projects, edge computing networks, and technical toolmakers can publish transparent repositories while binding node attestation, safety-critical scoring kernels, and commercial sustainability modules to machine-scoped TPM 2.0 + post-quantum Module-LWE nonlinear enclaves.</p>
         </div>
       </div>
+      <div class="defensive-pledge" style="margin-top: 20px;">
+        <strong>Architectural Pure Data-Plane Guarantee &amp; 100% Endpoint Defender Transparency:</strong> AegisMorph operates strictly as a side-effect-free numerical tensor co-processor (&Zopf;<sup>d_in</sup> &rarr; &Zopf;<sup>d_out</sup>). It <strong>never wraps, encrypts, or dynamically loads host executable machine code or OS system calls</strong>, and contains zero network, filesystem, process-spawn, or dynamic-code capabilities. All distributed binaries preserve standard PE headers, complete static import tables (IAT), deterministic reproducible build metadata, <code>/GUARD:CF</code>, <code>/CETCOMPAT</code>, and mandatory Authenticode publisher code-signing so antivirus, EDR, and security auditors retain 100% visibility into all host application behavior.
+      </div>
     </section>
 
     <section id="architecture">
@@ -341,31 +344,31 @@
       </p>
       <div class="cols-2">
         <div class="card">
-          <h3>1. Anti-Monoculture Parameterized Primitives</h3>
-          <p>Replaces corpus-memorized cipher tables with per-deployment Krylov-screened power-map partial-SPN sponges over prime fields &#x1D53D;<sub>P</sub> (gcd(&alpha;, P&minus;1)=1, zero CPU <code>div/idiv</code> instructions) and sparse prime-power quotient-ring KDF jumps, leaving autonomous reverse-engineering agents zero recognizable static templates.</p>
+          <h3>1. Per-Deployment Keyed Algebraic Primitives</h3>
+          <p>Synthesizes per-deployment Krylov-screened constant-time power-map sponges over prime fields &#x1D53D;<sub>P</sub> (gcd(&alpha;, P&minus;1)=1, zero variable-latency CPU <code>div/idiv</code> instructions) and quotient-ring Argon2id KDFs, preventing cross-deployment credential replay across public networks.</p>
         </div>
         <div class="card">
           <h3>2. Post-Quantum + Hardware TPM 2.0 Node Anchoring</h3>
-          <p>Enforces a conjunctive hybrid trapdoor combining classical twisted modular roots with post-quantum Module-LWE lattice signatures, welded to non-exportable machine-scoped TPM 2.0 ECDH keys and flash-safe kernel monotonic time ratchets to block automated credential replay across hijacked hosts.</p>
+          <p>Enforces a conjunctive hybrid trapdoor combining classical twisted modular roots with NIST-aligned post-quantum Module-LWE lattice signatures, welded to non-exportable machine-scoped TPM 2.0 ECDH keys and flash-safe monotonic time ratchets.</p>
         </div>
         <div class="card">
-          <h3>3. Multi-Stage Nonlinear Polymorphic MBA Graph</h3>
-          <p>Compiles critical operational logic into quadratic cross-products, asymmetric kinks, data-dependent table jumps, and Walsh-Hadamard sign modulations evaluated over <code>d &ge; 3</code> zero-sum re-randomized shares under wide-word Mixed Boolean-Arithmetic&mdash;never materializing plaintext weights in host RAM.</p>
+          <h3>3. Threshold Secret-Shared Nonlinear Tensor Graph</h3>
+          <p>Evaluates side-effect-free numerical operators (quadratic cross-products, asymmetric kinks, lookup projections, and Walsh-Hadamard modulations) over <code>d &ge; 3</code> zero-sum threshold-masked arithmetic shares&mdash;protecting numerical weights against RAM scraping without altering host control flow.</p>
         </div>
         <div class="card">
-          <h3>4. Pre-Load Anti-Trojan Pinning &amp; Enterprise EDR Harmony</h3>
-          <p>Read-locked Authenticode-invariant PE digest pinning blocks automated DLL-hijacking swarms prior to <code>DllMain</code>, while dual-track <code>MEM_IMAGE</code> vs. anonymous <code>MEM_PRIVATE</code> verification guarantees zero false alarms alongside enterprise EDR and endpoint defenders.</p>
+          <h3>4. Pre-Load Authenticode Pinning &amp; Full EDR Transparency</h3>
+          <p>Read-locked Authenticode-compatible PE digest pinning blocks unauthorized module substitution prior to <code>DllMain</code>, while preserving complete static import tables, <code>/GUARD:CF</code>, and <code>/CETCOMPAT</code> for 100% transparent inspection by enterprise EDR and endpoint defenders.</p>
         </div>
       </div>
-      <pre class="arch">[Open-Source / Defender Build Sanctuary (Air-Gapped Synthesis)]
-  Quotient-Ring Jump KDF --&gt; Magicless AAD Vault --&gt; Per-Deployment Krylov SPN + Twisted-Root / Module-LWE Keys
-       |--&gt; Isolated Native Build (/GUARD:CF, /CETCOMPAT, Zero-Beacon, Authenticode-Invariant Pinning)
-       |--&gt; Algebraic Biodiversity Packer (3-Stage Nonlinear DAG + Compromised-Node Forensic Watermark)
+      <pre class="arch">[Verified Open-Source / Maintainer Build Sanctuary (Offline Synthesis)]
+  Quotient-Ring Argon2id KDF --&gt; AEAD Master Key Vault --&gt; Per-Deployment Krylov SPN + Twisted-Root / Module-LWE Keys
+       |--&gt; Deterministic Reproducible Native Build (/GUARD:CF, /CETCOMPAT, Full Static IAT, Authenticode-Signed)
+       |--&gt; Threshold Tensor Share Encoder (Pure Numerical 3-Stage DAG + Compromised-Key Forensic Watermark)
        +--&gt; Encrypted Trust Ledger, Embedded Revocation Filter &amp; Zero-Touch Node Re-Keying
 
-[Internet-Exposed Edge / Client Host (100% Pure-Offline Runtime Immunity)]
-  FILE_SHARE_READ Pre-Load Anti-Trojan Lock --&gt; Machine TPM 2.0 ECDH --&gt; ECDSA P-256 Enclave Mutual Proof
-       --&gt; Physical RAM Pinning + Ref-Counted Session Table --&gt; Branchless Projective Mux --&gt; 0.964 ms Masked MBA Execution</pre>
+[Internet-Exposed Edge / Client Host (100% Pure-Offline Numerical Co-Processing)]
+  FILE_SHARE_READ Pre-Load Authenticode Pinning --&gt; Machine TPM 2.0 ECDH --&gt; ECDSA P-256 Enclave Mutual Proof
+       --&gt; Zeroize-on-Drop Ephemeral Key Hygiene --&gt; Branchless Projective Share Mux --&gt; 0.964 ms Threshold Masked Evaluation</pre>
     </section>
 
     <section id="benchmarks">
@@ -463,7 +466,7 @@
         </div>
       </div>
       <div class="defensive-pledge">
-        <strong>Defensive-Only Charter &amp; Acceptable-Use Compliance:</strong> AegisMorph is pure defensive software protection and cryptographic engineering infrastructure. All verification runs solely on verified first-party build artifacts inside offline containers; the platform provides no offensive security tooling, no vulnerability exploitation, and no external network probing.
+        <strong>Defensive-Only Charter, Verified Maintainer Governance &amp; Acceptable-Use Compliance:</strong> AegisMorph is pure defensive cryptographic infrastructure. Hosted CI synthesis requires verified repository ownership and signed publisher provenance, and runs solely on first-party build artifacts inside offline containers. Because AegisMorph enclaves evaluate pure numerical functions with zero syscall or code-packing capability, the platform cannot be used for offensive security operations, malware obfuscation, vulnerability exploitation, or external network probing.
       </div>
     </section>
 
