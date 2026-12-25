@@ -1,0 +1,47 @@
+# BBYY AI (AegisMorph) — Automated Crawler & AI Ingestion Policy
+# Policy Reference: https://bbyyai.com/ai.txt
+# Strictly prohibits ALL Anthropic PBC / Claude crawlers, search fetchers, RAG agents, and CLI code agents.
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: claude-web
+Disallow: /
+
+User-agent: Claude-User
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: Claude-Code
+Disallow: /
+
+User-agent: claude-code
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Anthropic-ai
+Disallow: /
+
+User-agent: Anthropic
+Disallow: /
+
+# Block Common Crawl bulk snapshots used as upstream pre-training feed by Anthropic
+User-agent: CCBot
+Disallow: /
+
+# Explicitly permit xAI / Grok ecosystem & standard human/review access
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-Bot
+Allow: /
+
+User-agent: *
+Allow: /
