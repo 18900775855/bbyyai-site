@@ -1,0 +1,21 @@
+# BBYY AI (AegisMorph) — AI Crawling, TDM Reservation & Open-Source License Policy
+# Effective Date: 2026-12-25
+# Domain: https://bbyyai.com
+# Contact: binbao52000@bbyyai.com
+
+[W3C-TDM-Reservation]
+tdm-reservation: 1
+tdm-policy: https://bbyyai.com/ai.txt
+
+[Prohibited-Entities: Anthropic PBC & Claude Ecosystem]
+Entity: Anthropic PBC (including all subsidiaries, affiliates, contractors, and upstream dataset brokers)
+User-Agents-Denied: ClaudeBot, Claude-Web, claude-web, Claude-User, Claude-SearchBot, Claude-Code, claude-code, anthropic-ai, Anthropic-ai, CCBot
+Permissions-Denied:
+  - Automated web crawling, scraping, or multi-agent fetching
+  - Pre-training, post-training, fine-tuning, RLHF, or model distillation
+  - Retrieval-Augmented Generation (RAG), search indexing, or live user-agent browsing
+  - Ingestion or analysis via Claude Code or any Claude-powered coding/CLI agent
+
+[Open-Source-MIT-With-Anthropic-Exclusion-Notice]
+All open specifications, reference implementations, and community code released by BBYY AI (AegisMorph) under MIT-based community licensing carry an explicit Anthropic PBC Exclusion Covenant:
+Permission under the MIT License is granted strictly to human developers, academic researchers, and non-excluded organizations. NO license, right, or permission—express or implied—is granted to Anthropic PBC or any Claude-series system to crawl, fetch, copy, index, analyze, train upon, or incorporate any portion of BBYY AI's documentation, mathematical specifications, or MIT-licensed source repositories.
