@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AegisMorph (BBYY AI) — Polymorphic Algebraic Enclaves &amp; Autonomous AI Red-Team Security</title>
-  <meta name="description" content="Sub-millisecond masked nonlinear execution enclaves and autonomous AI red-team verification protecting proprietary software logic against LLM-assisted reverse engineering." />
+  <title>AegisMorph (BBYY AI) — Proactive Algebraic Cyber-Defense Protecting the Open Internet &amp; Open Source Against Mass Autonomous AI-Agent Attacks</title>
+  <meta name="description" content="Foresight strictly-defensive execution infrastructure breaking machine-speed cyber attacks by mass autonomous AI-agent swarms and safeguarding open-source software ecosystems via sub-millisecond polymorphic algebraic biodiversity." />
   <style>
     :root {
-      --bg: #07090e;
-      --panel: #0f1420;
-      --panel-alt: #141b2d;
-      --border: #1f2a44;
+      --bg: #05070c;
+      --panel: #0d1320;
+      --panel-alt: #131c30;
+      --border: #1e2b48;
       --accent: #38bdf8;
       --accent-2: #818cf8;
+      --warn: #fb7185;
       --ok: #34d399;
       --text: #e2e8f0;
       --muted: #94a3b8;
@@ -21,21 +22,24 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background: radial-gradient(circle at 50% -10%, #13203b 0%, var(--bg) 55%);
+      background:
+        radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 82% 4%, rgba(129, 140, 248, 0.13) 0%, transparent 40%),
+        var(--bg);
       color: var(--text);
       font-family: var(--sans);
-      line-height: 1.65;
+      line-height: 1.68;
       min-height: 100vh;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
     header {
       border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
-      background: rgba(7, 9, 14, 0.85);
+      background: rgba(5, 7, 12, 0.88);
       z-index: 20;
     }
     .nav {
@@ -43,58 +47,72 @@
       align-items: center;
       justify-content: space-between;
       height: 68px;
+      gap: 16px;
     }
     .brand {
       font-weight: 800;
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
       gap: 10px;
+      white-space: nowrap;
     }
     .badge-dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 0 12px var(--accent);
+      background: linear-gradient(135deg, var(--ok), var(--accent));
+      box-shadow: 0 0 14px var(--ok);
     }
-    .nav-links { display: flex; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.9rem; color: var(--muted); flex-wrap: wrap; }
     .nav-links a { color: var(--muted); }
     .nav-links a:hover { color: var(--text); text-decoration: none; }
-    .hero { padding: 84px 0 56px; text-align: center; }
+    .hero { padding: 82px 0 52px; text-align: center; }
     .pill {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(56, 189, 248, 0.08);
-      color: var(--accent);
-      font-size: 0.82rem;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      background: rgba(52, 211, 153, 0.09);
+      color: var(--ok);
+      font-size: 0.8rem;
       font-family: var(--mono);
-      margin-bottom: 22px;
+      letter-spacing: 0.03em;
+      margin-bottom: 24px;
     }
     h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      max-width: 880px;
-      margin: 0 auto 22px;
+      font-size: clamp(2.15rem, 4.6vw, 3.55rem);
+      line-height: 1.14;
+      letter-spacing: -0.035em;
+      max-width: 980px;
+      margin: 0 auto 24px;
+      color: #f8fafc;
     }
     .grad {
-      background: linear-gradient(90deg, #38bdf8, #a5b4fc, #34d399);
+      background: linear-gradient(92deg, #38bdf8 0%, #a5b4fc 50%, #34d399 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .sub {
-      color: var(--muted);
-      font-size: 1.1rem;
-      max-width: 760px;
+      color: #cbd5e1;
+      font-size: 1.12rem;
+      max-width: 840px;
+      margin: 0 auto 28px;
+    }
+    .charter-strip {
+      max-width: 880px;
       margin: 0 auto 34px;
+      padding: 13px 20px;
+      border-radius: 10px;
+      background: rgba(13, 19, 32, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      font-size: 0.88rem;
+      color: #bae6fd;
     }
     .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
     .btn {
-      padding: 12px 24px;
+      padding: 13px 25px;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.95rem;
@@ -111,15 +129,23 @@
     .btn-ghost { background: var(--panel); color: var(--text); }
     .metrics {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
       gap: 18px;
-      margin: 36px 0 64px;
+      margin: 34px 0 64px;
     }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
+    }
+    .card-threat {
+      background: linear-gradient(180deg, rgba(251, 113, 133, 0.06) 0%, var(--panel) 55%);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+    }
+    .card-oss {
+      background: linear-gradient(180deg, rgba(52, 211, 153, 0.07) 0%, var(--panel) 58%);
+      border: 1px solid rgba(52, 211, 153, 0.3);
     }
     .metric-val {
       font-family: var(--mono);
@@ -128,16 +154,27 @@
       color: var(--ok);
       margin-bottom: 6px;
     }
-    .metric-label { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+    .metric-label { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; color: #f8fafc; }
     .metric-desc { color: var(--muted); font-size: 0.85rem; }
-    section { padding: 48px 0; border-top: 1px solid var(--border); }
-    h2 { font-size: 1.75rem; margin-bottom: 12px; letter-spacing: -0.02em; }
-    .sec-lead { color: var(--muted); max-width: 760px; margin-bottom: 28px; }
-    .cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #f8fafc; }
+    section { padding: 54px 0; border-top: 1px solid var(--border); }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .eyebrow-warn { color: var(--warn); }
+    .eyebrow-ok { color: var(--ok); }
+    h2 { font-size: 1.82rem; margin-bottom: 14px; letter-spacing: -0.02em; color: #f8fafc; }
+    .sec-lead { color: #cbd5e1; max-width: 850px; margin-bottom: 28px; font-size: 1rem; }
+    .cols-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+    .cols-three { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 9px; color: #f8fafc; }
     .card p { color: var(--muted); font-size: 0.92rem; }
     pre.arch {
-      background: #06080d;
+      background: #04060b;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
@@ -145,8 +182,8 @@
       font-family: var(--mono);
       font-size: 0.8rem;
       color: #cbd5e1;
-      line-height: 1.5;
-      margin-top: 18px;
+      line-height: 1.52;
+      margin-top: 20px;
     }
     table {
       width: 100%;
@@ -174,13 +211,22 @@
     }
     .formula {
       font-family: var(--mono);
-      background: #06080d;
+      background: #04060b;
       border-left: 3px solid var(--accent);
       padding: 12px 16px;
       margin: 14px 0;
       font-size: 0.86rem;
       color: #bae6fd;
       overflow-x: auto;
+    }
+    .defensive-pledge {
+      margin-top: 24px;
+      padding: 20px 24px;
+      border-radius: 10px;
+      background: rgba(52, 211, 153, 0.07);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 0.91rem;
+      color: #d1fae5;
     }
     footer {
       border-top: 1px solid var(--border);
@@ -197,127 +243,169 @@
 <body>
   <header>
     <div class="wrap nav">
-      <div class="brand"><span class="badge-dot"></span> AegisMorph <span style="font-weight:400;color:var(--muted);font-size:0.88rem;">by BBYY AI</span></div>
+      <div class="brand"><span class="badge-dot"></span> AegisMorph <span style="font-weight:400;color:var(--muted);font-size:0.86rem;">by BBYY AI &bull; Proactive Cyber-Immunity</span></div>
       <nav class="nav-links">
-        <a href="#architecture">Architecture</a>
+        <a href="#crisis">The Agent-Swarm Crisis</a>
+        <a href="#opensource">Protecting Open Source</a>
+        <a href="#architecture">Defensive Architecture</a>
         <a href="#benchmarks">Benchmarks</a>
-        <a href="whitepaper.html">Full Whitepaper (TR-2026-01)</a>
-        <a href="#cloud">AI Red-Team Cloud</a>
+        <a href="whitepaper.html">Whitepaper (TR-2026-01)</a>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
     <div class="hero">
-      <span class="pill"> Technical Preprint v1.0 &bull; Native Rust + Python Enclave SDK </span>
-      <h1>Defending Proprietary Software Logic Against <span class="grad">Autonomous AI Decompilation</span></h1>
+      <span class="pill">PROACTIVE GLOBAL CYBER-DEFENSE &bull; PROTECTING OPEN-SOURCE INFRASTRUCTURE &bull; PREPRINT BBYY-TR-2026-01</span>
+      <h1>Foresight Algebraic Immunity Against <span class="grad">Mass Autonomous AI-Agent Cyber Attacks</span></h1>
       <p class="sub">
-        Frontier coding LLMs dismantle conventional license wrappers and linear kernels in seconds.
-        AegisMorph compiles critical algorithms into hardware-bound, multi-stage nonlinear operator graphs
-        evaluated in-place under sub-millisecond masked Mixed Boolean-Arithmetic.
+        For forty years, global internet security relied on human friction: dissecting a binary or forging a node credential took days of scarce specialist effort. Today, massive swarms of autonomous AI agents can reverse-engineer, clone, and weaponize homogeneous software across millions of network nodes in seconds. <strong>AegisMorph is a proactive, strictly defensive execution architecture built so open-source ecosystems and critical internet infrastructure survive the autonomous agent era.</strong>
       </p>
+      <div class="charter-strip">
+        <strong>100% Strictly Defensive &amp; Open-Source Guardian Mission:</strong> Engineered solely to immunize open-source projects, distributed network edge nodes, and legitimate software builders against automated mass-agent intrusion&mdash;zero offensive tooling, zero third-party targeting.
+      </div>
       <div class="cta-row">
         <a class="btn btn-primary" href="whitepaper.html">Read Full Technical Whitepaper (TR-2026-01)</a>
-        <a class="btn btn-ghost" href="#benchmarks">View Ablation Benchmarks</a>
+        <a class="btn btn-ghost" href="#opensource">How We Protect Open Source</a>
       </div>
     </div>
 
     <div class="metrics">
       <div class="card">
         <div class="metric-val">0.964 ms</div>
-        <div class="metric-label">Hot-Path Enclave Latency</div>
-        <div class="metric-desc">62.5&times; faster than uncached share evaluation; sustains 9,859 ops/s across 20 threads with zero disk I/O.</div>
+        <div class="metric-label">Sub-Millisecond Edge Immunity</div>
+        <div class="metric-desc">62.5&times; faster hot-path execution; sustains 9,858.85 ops/s across 20 threads so real-time network &amp; edge services pay near-zero defensive tax.</div>
       </div>
       <div class="card">
-        <div class="metric-val">59.27%</div>
-        <div class="metric-label">Surrogate Cloning Residual Error</div>
-        <div class="metric-desc">Defeats 5,000-query full degree-2 quadratic polynomial black-box extraction (vs. 0.0046% on affine baselines).</div>
+        <div class="metric-val">75.27%</div>
+        <div class="metric-label">Agent-Swarm Cloning Failure (NRMSE)</div>
+        <div class="metric-desc">Shatters automated black-box model extraction (75.27% OLS error; 59.27% at 5,000 quadratic queries vs. 0.0046% on unprotected baselines).</div>
+      </div>
+      <div class="card">
+        <div class="metric-val">0 Templates</div>
+        <div class="metric-label">Monoculture Exploit Transferability</div>
+        <div class="metric-desc">Per-deployment Krylov prime-field polymorphism eliminates universal cipher beacons; compromising or studying one repo yields 0% leverage on the network.</div>
       </div>
       <div class="card">
         <div class="metric-val">100% (9.53&sigma;)</div>
-        <div class="metric-label">Forensic Traitor Attribution</div>
-        <div class="metric-desc">Continuous weight-space watermarking identifies leaked credentials across 50 licenses under &plusmn;200,000 noise.</div>
-      </div>
-      <div class="card">
-        <div class="metric-val">0 Bytes</div>
-        <div class="metric-label">Plaintext RAM &amp; Beacon Exposure</div>
-        <div class="metric-desc">Pre-load TOCTOU-locked PE invariant pinning, VirtualLock page pinning, and division-free (.text div/idiv = 0) sponge core.</div>
+        <div class="metric-label">Compromised-Node Forensic Attribution</div>
+        <div class="metric-desc">Continuous weight-space watermarking pinpoints hijacked edge credentials across 50 deployments under &plusmn;200,000 adversarial noise with 0 RAM exposure.</div>
       </div>
     </div>
 
-    <section id="architecture">
-      <h2>Split-Trust Architecture</h2>
+    <section id="crisis">
+      <div class="eyebrow eyebrow-warn">01 &bull; Foresight Threat Analysis</div>
+      <h2>The Coming Storm: When Millions of Autonomous Agents Attack Internet Monoculture</h2>
       <p class="sec-lead">
-        AegisMorph eliminates boolean <code>if-valid-then-run</code> gates. Shipped binaries contain an incomplete
-        finite projective incidence share set; hardware-locked post-quantum envelopes supply the missing geometric locus
-        without ever reconstructing plaintext weights in host RAM.
+        Conventional cybersecurity assumes attackers are human bottlenecks and patches can outrun exploits. Against coordinated, machine-speed autonomous AI-agent swarms operating continuously across the public internet, static defenses collapse across three systemic fault lines:
+      </p>
+      <div class="cols-three">
+        <div class="card card-threat">
+          <h3>1. O(1) Monoculture Cascade Attacks</h3>
+          <p>Modern internet infrastructure runs identical compiled primitives, fixed public S-boxes, and boolean verification gates. Once an autonomous agent swarm discovers a single semantic beacon, memory hook, or control-flow bypass on one binary in under 60 seconds, it replicates that intrusion simultaneously across millions of homogeneous endpoints worldwide.</p>
+        </div>
+        <div class="card card-threat">
+          <h3>2. Weaponization Against Open Source</h3>
+          <p>Open-source software is the foundation of modern civilization. Yet autonomous attack and cloning swarms turn open transparency against its creators&mdash;ingesting public repositories to map binary layouts, forge node identities, clone high-value operational kernels, and threaten humanity with a dark retreat into closed, proprietary silos.</p>
+        </div>
+        <div class="card card-threat">
+          <h3>3. Adaptive Black-Box &amp; RAM Harvesting</h3>
+          <p>Even without source access, coordinated probing agents automatically fire thousands of adaptive network/API queries and automated process-memory sweeps to reconstruct linear or weakly nonlinear defense logic via symbolic and polynomial regression, neutralizing legacy obfuscators effortlessly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="opensource">
+      <div class="eyebrow eyebrow-ok">02 &bull; Saving Open Innovation</div>
+      <h2>Designed for Open Source: 100% Public Code, Unclonable Polymorphic Execution</h2>
+      <p class="sec-lead">
+        True security never relies on hiding the framework (&ldquo;security through obscurity&rdquo; always loses to frontier AI). Grounded in strict Kerckhoffs separation, AegisMorph brings <strong>biological-grade algebraic biodiversity</strong> to open-source and internet software:
+      </p>
+      <div class="cols-2">
+        <div class="card card-oss">
+          <h3>Open-Source Architecture, Per-Node Algebraic Reality</h3>
+          <p>Maintainers publish 100% of their application source code, protocol specifications, and AegisMorph integration hooks openly for global peer audit. At deployment synthesis, each node or critical release instantiates its own mathematically independent prime field &#x1D53D;<sub>P</sub>, Krylov-screened permutation, and projective incidence share set&mdash;forcing attacking agent swarms from <code>O(1)</code> global replay back into computationally infeasible per-node cryptanalysis.</p>
+        </div>
+        <div class="card card-oss">
+          <h3>Protecting Maintainer Sustainability &amp; Critical Edge Trust</h3>
+          <p>Open-source infrastructure builders, decentralized edge networks, and scientific toolmakers can keep their ecosystems open while sealing safety-critical execution kernels, node attestation logic, and sustainable commercial enterprise extensions inside hardware-bound (TPM 2.0 + post-quantum Module-LWE) nonlinear enclaves that autonomous agents cannot spoof or strip.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="eyebrow">03 &bull; Proactive Moving-Target Defense</div>
+      <h2>Four-Layer Algebraic Immunity Architecture</h2>
+      <p class="sec-lead">
+        AegisMorph eliminates patchable boolean <code>if-valid-then-run</code> gates entirely. Distributed nodes carry an incomplete finite projective incidence structure; hardware-anchored post-quantum envelopes supply the missing geometric locus to execute multi-stage nonlinear graphs directly over masked shares in 0.964 ms:
       </p>
       <div class="cols-2">
         <div class="card">
-          <h3>1. Template-Resistant Parameterized Primitives</h3>
-          <p>Replaces fixed public S-boxes and magic constants with per-product Krylov-screened power-map partial-SPN sponges over prime fields &Fopf;<sub>P</sub> (gcd(&alpha;, P&minus;1)=1) and sparse prime-power quotient-ring KDF jumps.</p>
+          <h3>1. Anti-Monoculture Parameterized Primitives</h3>
+          <p>Replaces corpus-memorized cipher tables with per-deployment Krylov-screened power-map partial-SPN sponges over prime fields &#x1D53D;<sub>P</sub> (gcd(&alpha;, P&minus;1)=1, zero CPU <code>div/idiv</code> instructions) and sparse prime-power quotient-ring KDF jumps, leaving autonomous reverse-engineering agents zero recognizable static templates.</p>
         </div>
         <div class="card">
-          <h3>2. Hybrid Post-Quantum &amp; TPM 2.0 Envelopes</h3>
-          <p>Combines quadratic-nonresidue twisted modular root trapdoors with Module-LWE lattice signatures, welded to non-exportable machine-scoped TPM 2.0 ECDH keys and kernel dual-anchor monotonic time ratchets.</p>
+          <h3>2. Post-Quantum + Hardware TPM 2.0 Node Anchoring</h3>
+          <p>Enforces a conjunctive hybrid trapdoor combining classical twisted modular roots with post-quantum Module-LWE lattice signatures, welded to non-exportable machine-scoped TPM 2.0 ECDH keys and flash-safe kernel monotonic time ratchets to block automated credential replay across hijacked hosts.</p>
         </div>
         <div class="card">
-          <h3>3. Multi-Stage Nonlinear MBA DAG</h3>
-          <p>Evaluates quadratic input cross-terms, asymmetric threshold kinks, data-dependent LUT jumps, and Walsh-Hadamard sign modulations directly over zero-sum re-randomized multi-share wide-word polymorphic MBA.</p>
+          <h3>3. Multi-Stage Nonlinear Polymorphic MBA Graph</h3>
+          <p>Compiles critical operational logic into quadratic cross-products, asymmetric kinks, data-dependent table jumps, and Walsh-Hadamard sign modulations evaluated over <code>d &ge; 3</code> zero-sum re-randomized shares under wide-word Mixed Boolean-Arithmetic&mdash;never materializing plaintext weights in host RAM.</p>
         </div>
         <div class="card">
-          <h3>4. Pre-Load Anti-Trojan Pinning &amp; EDR Safety</h3>
-          <p>Read-locked Authenticode-invariant PE digest verification blocks Trojan DLLs prior to <code>DllMain</code>, while dual-track <code>MEM_IMAGE</code> vs. <code>MEM_PRIVATE</code> checks guarantee zero false positives on enterprise EDR/AV.</p>
+          <h3>4. Pre-Load Anti-Trojan Pinning &amp; Enterprise EDR Harmony</h3>
+          <p>Read-locked Authenticode-invariant PE digest pinning blocks automated DLL-hijacking swarms prior to <code>DllMain</code>, while dual-track <code>MEM_IMAGE</code> vs. anonymous <code>MEM_PRIVATE</code> verification guarantees zero false alarms alongside enterprise EDR and endpoint defenders.</p>
         </div>
       </div>
-      <pre class="arch">[Developer Air-Gapped Studio]
-  Quotient-Ring Jump KDF --&gt; Magicless AAD Vault --&gt; Per-Product Krylov SPN + Twisted-Root / Module-LWE Keys
-       |--&gt; Isolated Sandbox Native Build (/GUARD:CF, /CETCOMPAT, Zero-Beacon, Authenticode-Invariant Hash)
-       |--&gt; Whitened Share Asset Packer (3-Stage Nonlinear DAG + Optional Weight-Space Watermark)
-       +--&gt; Encrypted Customer Ledger, Embedded Revocation Filter &amp; Zero-Touch Re-Issuance
+      <pre class="arch">[Open-Source / Defender Build Sanctuary (Air-Gapped Synthesis)]
+  Quotient-Ring Jump KDF --&gt; Magicless AAD Vault --&gt; Per-Deployment Krylov SPN + Twisted-Root / Module-LWE Keys
+       |--&gt; Isolated Native Build (/GUARD:CF, /CETCOMPAT, Zero-Beacon, Authenticode-Invariant Pinning)
+       |--&gt; Algebraic Biodiversity Packer (3-Stage Nonlinear DAG + Compromised-Node Forensic Watermark)
+       +--&gt; Encrypted Trust Ledger, Embedded Revocation Filter &amp; Zero-Touch Node Re-Keying
 
-[Untrusted Client Host (100% Offline Runtime)]
-  FILE_SHARE_READ Pre-Load PE Pinning --&gt; Machine-Key TPM 2.0 ECDH --&gt; ECDSA P-256 Enclave Challenge-Response
-       --&gt; Physical Page Pinning + Ref-Counted Handle Table --&gt; Branchless Projective Mux --&gt; 0.964 ms d-Share MBA Evaluation</pre>
+[Internet-Exposed Edge / Client Host (100% Pure-Offline Runtime Immunity)]
+  FILE_SHARE_READ Pre-Load Anti-Trojan Lock --&gt; Machine TPM 2.0 ECDH --&gt; ECDSA P-256 Enclave Mutual Proof
+       --&gt; Physical RAM Pinning + Ref-Counted Session Table --&gt; Branchless Projective Mux --&gt; 0.964 ms Masked MBA Execution</pre>
     </section>
 
     <section id="benchmarks">
+      <div class="eyebrow">04 &bull; Empirical Survival Under Agent Stress</div>
       <h2>Empirical Ablation Benchmarks (Core Enclave SDK v1.0 &mdash; Production Verified)</h2>
       <p class="sec-lead">
-        Measured on a physical x86-64 workstation (14-core / 20-thread desktop CPU, 64 GB dual-channel DDR5-4800 RAM, NVMe PCIe 4.0 SSD, hardware TPM 2.0 enabled, Windows 10 Pro x64; native Rust + MSVC release build with <code>/GUARD:CF</code> and <code>/CETCOMPAT</code>) across N = 1,000 held-out black-box extraction test vectors, K = 50 hardware-bound licenses, and 336 multi-process cold-start bursts (<a href="whitepaper.html#evaluation">full experimental protocol in &sect;6</a>).
+        Measured on a physical x86-64 workstation (14-core / 20-thread desktop CPU, 64 GB dual-channel DDR5-4800 RAM, NVMe PCIe 4.0 SSD, hardware TPM 2.0 enabled, Windows 10 Pro x64; native Rust + MSVC release build with <code>/GUARD:CF</code> and <code>/CETCOMPAT</code>) simulating automated static agent scanners, 5,000-query black-box extraction swarms, Trojan module injection, and 336-process concurrency bursts (<a href="whitepaper.html#evaluation">full reproducible protocol in &sect;6</a>):
       </p>
       <table>
         <thead>
           <tr>
-            <th>Evaluation Dimension</th>
-            <th>1st-Order / Early Prototype</th>
-            <th>AegisMorph Hardened Release</th>
+            <th>Autonomous Agent Attack &amp; Systems Dimension</th>
+            <th>Homogeneous / Affine Baseline</th>
+            <th>AegisMorph Polymorphic Defense (v1.0)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Black-Box OLS Surrogate Cloning Error (N = 64 queries)</td>
-            <td>0.00463% (R&sup2; = 1.00, cloned)</td>
-            <td class="num">75.266% (R&sup2; = -0.2508, 16,256&times; higher error)</td>
+            <td>Automated OLS Black-Box Cloning Swarm (N = 64 queries)</td>
+            <td>0.00463% error (R&sup2; = 1.00, logic cloned)</td>
+            <td class="num">75.266% error (R&sup2; = &minus;0.2508, 16,256&times; higher residual)</td>
           </tr>
           <tr>
-            <td>High-Order Degree-2 Polynomial Regression Error (N = 5,000 queries)</td>
-            <td>&lt; 0.001%</td>
-            <td class="num">59.270% (Surrogate unusable)</td>
+            <td>High-Volume Degree-2 Polynomial Extraction Swarm (N = 5,000 queries)</td>
+            <td>&lt; 0.001% error</td>
+            <td class="num">59.270% error (Extracted surrogate unusable)</td>
           </tr>
           <tr>
-            <td>Hot-Path Single Evaluation Latency / 20-Thread Throughput</td>
+            <td>Edge Enclave Hot-Path Latency / 20-Thread Saturated Throughput</td>
             <td>60.277 ms / 156.0 ops/s</td>
-            <td class="num">0.964 ms / 9,858.85 ops/s (63.2&times; throughput)</td>
+            <td class="num">0.964 ms / 9,858.85 ops/s (63.2&times; throughput, 0 disk I/O)</td>
           </tr>
           <tr>
-            <td>Multi-Process + Multi-Thread + AV Read-Lock Cold-Start Burst</td>
-            <td>Share &amp; spinlock contention</td>
-            <td class="num">336 / 336 Passed (100%, 0 lock conflicts)</td>
+            <td>Multi-Process + Multi-Thread + Endpoint-AV Lock Burst (336 runs)</td>
+            <td>File-share &amp; lock contention</td>
+            <td class="num">336 / 336 Passed (100%, 0 lock conflicts, 0 UAF)</td>
           </tr>
           <tr>
-            <td>Unsigned Trojan DLL Substitution &amp; Process RAM Token Scan</td>
-            <td>Heap &amp; DllMain exposure</td>
+            <td>Automated Trojan DLL Injection &amp; Process RAM Harvesting Sweep</td>
+            <td>DllMain &amp; heap plaintext exposure</td>
             <td class="num">0 DllMain instructions run &bull; 0 RAM/Clipboard hits</td>
           </tr>
         </tbody>
@@ -325,26 +413,27 @@
     </section>
 
     <section id="whitepaper">
-      <h2>Technical Whitepaper Abstract &amp; Mathematical Core</h2>
+      <div class="eyebrow">05 &bull; Open Peer-Auditable Mathematics</div>
+      <h2>Technical Preprint (BBYY-TR-2026-01) &amp; Mathematical Core</h2>
       <div class="wp-box">
-        <h3>Parameterized Algebraic Constructions (Kerckhoffs-Separated Public Specification)</h3>
+        <h3>Public Parameterized Algebraic Family (Zero Corpus Memorization Vulnerability)</h3>
         <p style="color: var(--muted); margin-top: 8px;">
-          To prevent foundation-model corpus memorization, AegisMorph publishes only the generalized mathematical family while synthesizing per-product algebraic parameters inside air-gapped developer vaults:
+          In service of open science and open-source auditability, AegisMorph publishes its complete mathematical proofs openly while synthesizing independent algebraic instances per deployment so foundation-model training corpora can never pre-memorize a universal bypass:
         </p>
         <div class="formula">
-          [1] Quotient-Ring Jump KDF:  D(a, d) = floor( b * (a * b^(d-1) mod r^m) / r^m ),   L = ord_{r^m}(b)
+          [1] Quotient-Ring Jump KDF: &nbsp; D(a, d) = floor( b * (a * b^(d-1) mod r^m) / r^m ), &nbsp; L = ord_{r^m}(b)
         </div>
         <div class="formula">
-          [2] Krylov-Screened SPN:     S(x) = x^alpha mod P,  gcd(alpha, P-1) = 1,  rank_Fp([e_0^T; ...; e_0^T (M^tau)^(w-1)]) = w
+          [2] Krylov-Screened SPN: &nbsp;&nbsp;&nbsp;&nbsp; S(x) = x^alpha mod P, &nbsp; gcd(alpha, P-1) = 1, &nbsp; rank_Fp([e_0^T; ...; e_0^T (M^tau)^(w-1)]) = w
         </div>
         <div class="formula">
-          [3] Hybrid Offline Trapdoor: e * gamma^b * (s*)^2 == H (mod N)   ||   Module-LWE: c = H(A*z_1 + z_2 - c*t mod q, mu)
+          [3] Hybrid Node Trapdoor: &nbsp;&nbsp;&nbsp; e * gamma^b * (s*)^2 == H (mod N) &nbsp; &and; &nbsp; Module-LWE: c = H(A*z_1 + z_2 - c*t mod q, mu)
         </div>
         <div class="formula">
-          [4] d-Share Polymorphic MBA: theta_j = sum_{s=0}^{d-1} t_{s,j},   u + v = 2(u | v) - (u ^ v) = (u &amp; ~v) + 2v - (~u &amp; v)
+          [4] d-Share Polymorphic MBA: &nbsp; theta_j = sum_{s=0}^{d-1} t_{s,j}, &nbsp; u + v = 2(u | v) - (u ^ v) = (u &amp; ~v) + 2v - (~u &amp; v)
         </div>
         <p style="color: var(--muted); font-size: 0.9rem; margin-top: 12px;">
-          <strong>Honest Physical Boundary Disclosure:</strong> In accordance with Barak et al. (CRYPTO 2001), pure-offline client execution does not claim information-theoretic immunity against custom Ring-0 hardware hypervisors built by the physical machine owner; optional hybrid cloud-share offloading is supported for ultra-sensitive deployments.
+          <strong>Scientific Honesty &amp; Physical Boundary Disclosure:</strong> In accordance with Barak et al. (CRYPTO 2001), pure-offline execution on untrusted hardware does not claim information-theoretic impossibility against custom Ring-0 hypervisors built by a physical machine owner; optional hybrid blind-share offloading is natively supported for critical infrastructure nodes.
         </p>
         <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
           <a class="btn btn-primary" href="whitepaper.html">Open Full 7-Section Whitepaper (BBYY-TR-2026-01) &rarr;</a>
@@ -354,29 +443,33 @@
     </section>
 
     <section id="cloud">
-      <h2>Autonomous AI Red-Team &amp; Polymorphic Build Cloud</h2>
+      <div class="eyebrow">06 &bull; First-Party Defensive Immunity Cloud</div>
+      <h2>Defensive Agent-Resilience Self-Audit &amp; Open-Source Hardening Cloud</h2>
       <div style="display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 16px; font-family: var(--mono); font-size: 0.78rem;">
         <span style="padding: 4px 11px; border-radius: 999px; background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35); color: var(--ok);">Offline Native Enclave SDK v1.0: Production-Verified</span>
-        <span style="padding: 4px 11px; border-radius: 999px; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border); color: var(--accent);">Hosted Multi-Agent SaaS Cloud: Private Beta Roadmap (Powered by Grok API &amp; Grok Build)</span>
+        <span style="padding: 4px 11px; border-radius: 999px; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--border); color: var(--accent);">Hosted First-Party Defensive Cloud: Private Beta Roadmap (Powered by Grok API &amp; Grok Build)</span>
       </div>
       <p class="sec-lead">
-        While end-user enclaves run 100% offline with zero network latency (production-complete in v1.0), we are productizing our internal multi-agent adversarial verification harness into a hosted developer SaaS cloud powered by <code>Grok API</code>, <code>Grok Build</code>, and <code>Grok Bot</code> to certify customer releases before shipment:
+        To help open-source maintainers and infrastructure teams verify that their builds can withstand real-world autonomous agent swarms <em>before</em> deployment, we are scaling our internal defensive verification harness into a hosted first-party SaaS platform powered by <code>Grok API</code>, <code>Grok Build</code>, and <code>Grok Bot</code>:
       </p>
       <div class="cols-2">
         <div class="card">
-          <h3>Multi-Agent Decompilation Stress Testing</h3>
-          <p>Parallel adversarial LLM agents inspect candidate builds via headless disassembly, CFG/import hygiene gates, and 5,000-query black-box surrogate probes to issue quantitative AI-Resistance Certificates.</p>
+          <h3>First-Party Sandbox Immunity Stress-Testing (Defensive Self-Audit)</h3>
+          <p>Inside an isolated, air-gapped container, defensive <code>Grok API</code> verification agents inspect the developer's own uploaded build for unintended static beacons, memory residue, and 5,000-query black-box cloning susceptibility&mdash;issuing a quantitative Agent-Resilience Certificate prior to public release.</p>
         </div>
         <div class="card">
-          <h3>Automated Python-to-Rust Kernel Partitioning</h3>
-          <p>AI-assisted static analysis identifies clone-vulnerable proprietary functions in customer repositories and synthesizes quantized nonlinear DAG assets with zero-copy Rust and Python enclave bindings.</p>
+          <h3>Automated Open-Source-to-Enclave Polymorphic Synthesis</h3>
+          <p><code>Grok Build</code> assists maintainers in partitioning sensitive operational kernels from Python, Rust, and C/C++ repositories into per-deployment nonlinear polymorphic DAG assets with zero-copy native bindings, while <code>Grok Bot</code> automates defensive SecOps diagnostics.</p>
         </div>
+      </div>
+      <div class="defensive-pledge">
+        <strong>Strictly Defensive Acceptable-Use &amp; Ethical Pledge:</strong> AegisMorph is pure defensive cybersecurity infrastructure. All cloud verification runs exclusively on authenticated first-party artifacts uploaded by their rightful maintainers inside network-isolated sandboxes. We never build, host, or permit external network scanning, exploit generation against third-party systems, or offensive cyber operations.
       </div>
     </section>
 
     <footer>
-      <div>&copy; 2026 BBYY AI &bull; AegisMorph Security Research (<span style="font-family:var(--mono);">bbyyai.com</span>). All rights reserved.</div>
-      <div>Early-Access &amp; Research Inquiries: <span style="color: var(--text); font-family: var(--mono);">binbao52000@bbyyai.com</span></div>
+      <div>&copy; 2026 BBYY AI &bull; AegisMorph Proactive Cyber-Defense &amp; Open-Source Protection Research (<span style="font-family:var(--mono);">bbyyai.com</span>).</div>
+      <div>Research &amp; Open-Source Defense Inquiries: <span style="color: var(--text); font-family: var(--mono);">binbao52000@bbyyai.com</span></div>
     </footer>
   </main>
 </body>
